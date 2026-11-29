@@ -48,6 +48,8 @@ def main(directory):
         for page in ("app.html", "contact.html", "ebooks.html", "front-office.html",
                      "kits.html", "thank-you.html", "website-intake.html")
     }
+    tracker_download = "dl/4305cc5a51c3/index.html"
+    pages[tracker_download] = Links(tracker_download, (directory / tracker_download).read_text(encoding="utf-8"))
     problems = []
     try:
         manifest = json.loads((directory / "manifest.webmanifest").read_text(encoding="utf-8"))
@@ -80,6 +82,8 @@ def main(directory):
     for page in ("ebooks.html", "kits.html", "thank-you.html", "website-intake.html"):
         if not pages[page].has(BASE + "contact.html#order-help"):
             problems.append(f"{page} does not link to order help.")
+    if not pages[tracker_download].has(BASE + "contact.html#order-help", "main"):
+        problems.append("The $9 tracker download does not link to online order help.")
 
     if problems:
         print("\n".join(problems))

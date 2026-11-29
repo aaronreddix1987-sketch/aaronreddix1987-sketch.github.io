@@ -28,7 +28,10 @@
     if(isKnownReference){
       document.querySelectorAll('a[href^="https://buy.stripe.com/"]').forEach(function(a){
         var u=new URL(a.href);
-        if(u.hostname==='buy.stripe.com'&&!u.searchParams.has('client_reference_id')){
+        var trackerDefault=u.pathname==='/8x2bJ17JPeGZbyTdAYgEg2Q'&&
+          a.hasAttribute('data-tti-tracker-campaign')&&
+          u.searchParams.get('client_reference_id')==='tti_ebooks_first_sale';
+        if(u.hostname==='buy.stripe.com'&&(!u.searchParams.has('client_reference_id')||trackerDefault)){
           u.searchParams.set('client_reference_id',reference);
           a.href=u.href;
         }
