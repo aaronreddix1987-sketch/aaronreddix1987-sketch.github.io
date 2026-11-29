@@ -12,6 +12,28 @@
     var page=clean(location.pathname.replace(/^\/+|\.html$/g,'').replace(/\/index$/,'').replace(/\//g,'-'),40)||'index';
     var SRC=['facebook','instagram','linkedin','tiktok','youtube','press','email','threads','x','google','nextdoor','reddit','podcast','qr'];
     var src=clean(q.get('utm_source')), content=clean(q.get('utm_content'),8);
+    var campaign=q.get('utm_campaign');
+    var CAMPAIGNS=['tti_missed_call_review','tti_digital_catalog'];
+    var referenceKey='ttic_checkout_campaign';
+    if(q.has('utm_source')){
+      if(SRC.indexOf(src)!==-1&&CAMPAIGNS.indexOf(campaign)!==-1){
+        sessionStorage.setItem(referenceKey,campaign+'-'+src);
+      }else{sessionStorage.removeItem(referenceKey);}
+    }
+    var reference=sessionStorage.getItem(referenceKey);
+    // Send only an allowlisted campaign and source, never a visitor or customer identifier.
+    var isKnownReference=reference&&CAMPAIGNS.some(function(c){
+      return SRC.some(function(s){return reference===c+'-'+s;});
+    });
+    if(isKnownReference){
+      document.querySelectorAll('a[href^="https://buy.stripe.com/"]').forEach(function(a){
+        var u=new URL(a.href);
+        if(u.hostname==='buy.stripe.com'&&!u.searchParams.has('client_reference_id')){
+          u.searchParams.set('client_reference_id',reference);
+          a.href=u.href;
+        }
+      });
+    }
     if(src&&SRC.indexOf(src)<0)src='other';
     // Exact, known links for the Start Here funnel. Other links stay in the legacy total.
     var checkoutType={
@@ -42,6 +64,10 @@
         if(fromCaseStudy&&a.hasAttribute('data-tti-tracker-campaign'))once('case-study-tracker-checkout-click');
         var s=sessionStorage.getItem('ttic_src');if(s)once('bs-'+s);
       }else if(h.indexOf('tel:')===0){once('t-'+page);}
+      else if(h==='https://docs.google.com/forms/d/e/1FAIpQLSfFcQeT9CO8z6lH7MKFq6SOrwuEC948DP7dHGDuYSdMc6XMVQ/viewform'){
+        once('lead-click');
+        var leadSource=sessionStorage.getItem('ttic_src');if(leadSource)once('ls-'+leadSource);
+      }
     },true);
   }catch(e){}
 })();

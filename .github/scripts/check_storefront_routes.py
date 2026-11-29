@@ -8,6 +8,8 @@ from urllib.parse import urljoin, urlsplit
 
 BASE = "https://aaronreddix1987-sketch.github.io/"
 STRIPE = "https://buy.stripe.com/"
+ORDER_FORM = ("https://docs.google.com/forms/d/e/"
+              "1FAIpQLSe5EXmXIk7sONLZcnOLSlwPWcLmsJutjFEXeI0FXkxiGxu1cA/viewform")
 
 
 class Links(HTMLParser):
@@ -43,7 +45,8 @@ class Links(HTMLParser):
 def main(directory):
     pages = {
         page: Links(page, (directory / page).read_text(encoding="utf-8"))
-        for page in ("app.html", "ebooks.html", "front-office.html", "kits.html")
+        for page in ("app.html", "contact.html", "ebooks.html", "front-office.html",
+                     "kits.html", "thank-you.html", "website-intake.html")
     }
     problems = []
     try:
@@ -71,6 +74,12 @@ def main(directory):
     for page, section, payment_link in offers:
         if not pages[page].has(STRIPE + payment_link, section):
             problems.append(f"{page}#{section} does not link to its expected Stripe checkout.")
+
+    if not pages["contact.html"].has(ORDER_FORM, "order-help"):
+        problems.append("Order help does not open the dedicated TTI form.")
+    for page in ("ebooks.html", "kits.html", "thank-you.html", "website-intake.html"):
+        if not pages[page].has(BASE + "contact.html#order-help"):
+            problems.append(f"{page} does not link to order help.")
 
     if problems:
         print("\n".join(problems))
