@@ -1,0 +1,25 @@
+TTI FIELD KIT 08 | Crew handoff ticket
+
+Complete this when scheduling hands a confirmed job to the crew. Crew lead
+reads back the first action and any stop condition before leaving.
+
+Job ID: ______ Visit date/window: ______ Crew lead: ______ Dispatcher: ______
+Meeting point and approved access method (no access codes): _________________
+First action on arrival: ____________________________________________________
+Scope in one sentence: ______________________________________________________
+Bring / estimated quantity: ________________________________________________
+Leave alone / customer exclusions: __________________________________________
+STOP and check with [role] if: ______________________________________________
+Who can approve a scope change: _____________________________________________
+Finish evidence agreed (check, count, optional photo with permission): ______
+Read-back by: ______ at: ______    Dispatcher acknowledged: _________________
+
+WORKED EXAMPLE / Y-18
+Thu 9–11, crew lead meets owner outside front gate. Walk the two beds with
+owner first. Rake both beds and sweep front walkway. Bring 2 rakes, broom,
+4 yard bags. Do not trim or enter rear yard. Stop if debris won't fit the
+approved bin. Dispatcher contacts owner before any added disposal work.
+Finish: walk the front path with owner; record whether both beds were checked.
+
+NEEDS A DECISION? Note the exact question and responsible person; do not
+substitute "handle as needed" for an approval.

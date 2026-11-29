@@ -1,0 +1,7 @@
+Job ID,Issue found at close,Finish criterion,Next action,Assigned role,Due or check-in,Status,How closure is verified
+EXAMPLE Y-18,One leaf bag still at site,All agreed bags removed,Collect during approved return window,Crew lead,Thursday 4 pm,Open,Dispatcher confirms collected with crew lead
+EXAMPLE CL-07,Customer requested new room,Separate from original scope,Ask estimator for separate quote,Estimator,Friday noon,Out of scope,Record customer decision on separate quote
+EXAMPLE M-02,Protective mat left in entry,Entry restored,Confirm pickup with site contact,Dispatcher,Friday 9 am,Closed,Site contact confirmed mat collected
+YOUR job 1,,,,,,Open,
+YOUR job 2,,,,,,Open,
+YOUR job 3,,,,,,Open,

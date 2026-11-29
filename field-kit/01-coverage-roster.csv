@@ -1,0 +1,8 @@
+Shift,Time window,First owner,Backup owner,Switch to backup when,Handoff deadline,Where ownership is confirmed
+EXAMPLE weekday morning,8 am to noon,Dispatch lead,Office manager,Dispatch is on a site visit,7:55 am,Backup acknowledges in team calendar
+EXAMPLE lunch,noon to 1 pm,Office manager,Shift supervisor,Manager steps out,11:55 am,Supervisor initials desk roster
+EXAMPLE after hours,5 pm to next opening,Voicemail only,Opening shift lead,At next opening,First 15 minutes after opening,Opening lead checks queued messages
+YOUR opening shift,,,,,,
+YOUR lunch coverage,,,,,,
+YOUR closing shift,,,,,,
+YOUR weekend coverage,,,,,,

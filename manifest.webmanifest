@@ -1,7 +1,7 @@
 {
  "name": "Total Transformation Inc.",
  "short_name": "TTI",
- "description": "AI Front Desk, the $9 missed-call tracker, self-help legal and credit kits, Second Start and contact, from Total Transformation Inc.",
+ "description": "Local Service Field Kit, missed-call tools, self-help kits, Second Start and contact, from Total Transformation Inc.",
  "id": "/",
  "start_url": "/app.html?source=pwa",
  "scope": "/",
@@ -36,9 +36,9 @@
  ],
  "shortcuts": [
   {
-   "name": "AI Front Desk",
-   "short_name": "Front Desk",
-   "url": "/front-office.html",
+   "name": "Free Local Service Field Kit",
+   "short_name": "Field Kit",
+   "url": "/field-kit.html",
    "icons": [
     {
      "src": "/assets/icons/icon-192.png",

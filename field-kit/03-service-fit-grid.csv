@@ -1,0 +1,9 @@
+Decision,Question to ask,Accept if,If unclear,If outside scope,Who decides
+EXAMPLE territory,What neighborhood is the job in?,Inside our existing east route,Check the service map before promising,Politely decline without collecting more details,Dispatcher
+EXAMPLE job type,Is this routine cleaning or specialist restoration?,Routine cleaning,Ask supervisor to review description,Explain the shop does not do specialist restoration,Shift lead
+EXAMPLE timing,What is the latest day that works?,Open slot before that day,Check actual crew calendar,Offer a different date only if wanted,Scheduler
+EXAMPLE access,Can authorized staff meet us during the visit?,Authorized contact available,Hold scheduling until confirmed,Do not dispatch without authorized access,Dispatcher
+YOUR territory,,,,,
+YOUR job type,,,,,
+YOUR timing,,,,,
+YOUR access,,,,,

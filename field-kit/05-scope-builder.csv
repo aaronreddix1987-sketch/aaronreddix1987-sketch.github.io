@@ -1,0 +1,8 @@
+Row type,Work item,Quantity,Unit,Included in estimate,Not included or limit,Acceptance check,Open question
+EXAMPLE included,Front walkway sweep,35,linear ft,Sweep loose leaves,No pressure washing,Walkway free of loose leaves,Confirm green bin use
+EXAMPLE included,Front planting beds,2,beds,Hand rake visible leaf litter,No trimming or mulch,Customer checks both beds at finish,Is either bed newly planted?
+EXAMPLE alternate,Rear patio,1,patio,Not part of base scope,Price only if requested,Separate written approval before work,Does customer want this option?
+YOUR base item 1,,,,,,,
+YOUR base item 2,,,,,,,
+YOUR alternative,,,,,,,
+YOUR exclusion,,,,,,,

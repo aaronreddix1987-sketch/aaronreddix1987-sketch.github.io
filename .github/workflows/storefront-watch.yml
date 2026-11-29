@@ -31,7 +31,8 @@ jobs:
           pages=$(mktemp -d)
           trap 'rm -rf "$pages"' EXIT
           scan() {
-            for p in "" ebooks.html real-estate-agents.html front-office.html services.html services-website.html start-here.html contact.html thank-you.html website-intake.html checklist.html links.html platform.html kits.html 'app.html?source=pwa' manifest.webmanifest; do
+            mkdir -p "$pages/dl/4305cc5a51c3" "$pages/field-kit"
+            for p in "" ebooks.html real-estate-agents.html front-office.html services.html services-website.html start-here.html contact.html thank-you.html website-intake.html checklist.html links.html platform.html kits.html 'app.html?source=pwa' manifest.webmanifest dl/4305cc5a51c3/index.html field-kit.html news.html field-kit/tti-local-service-field-kit.zip; do
               name=${p%%\?*}
               get "$BASE/$p" > "$pages/${name:-index.html}"
             done
@@ -40,6 +41,10 @@ jobs:
             LOWCOUNT=0; if [ "$n" -lt 40 ]; then LOWCOUNT=1; fi
             routes=$(python3 .github/scripts/check_storefront_routes.py "$pages" 2>/dev/null)
             ROUTE_FAIL=$?
+            if ! kit=$(python3 .github/scripts/check_field_kit.py "$pages"); then
+              ROUTE_FAIL=1
+              routes="${routes:+$routes$'\n'}${kit:-Could not verify the free Field Kit.}"
+            fi
             if [ "$ROUTE_FAIL" -ne 0 ] && [ -z "$routes" ]; then routes="Could not verify the key app and checkout routes."; fi
           }
           label() {

@@ -1,0 +1,32 @@
+TTI FIELD KIT 10 | Friday bottleneck scorecard
+
+Set aside 10 minutes. Use counts from your own queue, not customer details.
+Choose ONE fix to test, name its owner, and carry it into next week's review.
+Use the same definitions and review time from one week to the next.
+
+Week ending: __________     Reviewer: __________    Weekly cutoff: __________
+A. Confirmed visits scheduled to start this week: ___
+B. Of A, visits that started within the promised window: ___
+C. Of A, visits that could not start due to access or missing instructions: ___
+D. Jobs closed this week: ___
+E. Of D, jobs with an unresolved return item when marked closed: ___
+
+Window hit rate = B / A x 100: ___%     Closeout gap = E / D x 100: ___%
+If denominator is zero, record N/A. B and C cannot exceed A; E cannot exceed D.
+Record cancellations separately so they are not silently counted as completed.
+
+WORKED EXAMPLE
+A=12, B=9, C=2, D=10, E=1. Window hit rate = 75%; closeout gap = 10%.
+Review the 3 missed windows: 2 access issues, 1 long drive. The first fix is
+to confirm who will meet the crew, not to promise a shorter arrival window.
+
+Single bottleneck: _________________________________________________________
+Evidence for it (counts, no names): ________________________________________
+One change for next week: __________________________________________________
+Owner and start date: ______________________________________________________
+Measure next Friday: _______________________________________________________
+Decision next review: KEEP / CHANGE / STOP. Why? ___________________________
+
+QUICK ROUTING
+Nobody owned the shift? Use 01. Repeated access problems? Try 07 and 08.
+Promises outstrip available time? Try 06. Repeat unfinished work? Review 09.
