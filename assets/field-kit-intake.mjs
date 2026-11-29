@@ -16,7 +16,7 @@ const subject = "TTI Field Kit: business inquiry";
 
 export function reviewLink(trade, gap, permission) {
   if (permission !== true || !Object.hasOwn(trades, trade) || !Object.hasOwn(gaps, gap)) return "";
-  const body = `Hi TTI,\n\nI run ${trades[trade]}. ${gaps[gap]} What would you change first?\n\nPlease reply to this request by email only. I have not requested calls, texts or marketing emails.`;
+  const body = `Hi TTI,\n\nI would like a free missed-call review from your AI Front Office team. I run ${trades[trade]}. ${gaps[gap]} What would you change first?\n\nPlease reply to this request by email only. I have not requested calls, texts or marketing emails.`;
   return `mailto:${inbox}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 

@@ -1,6 +1,6 @@
 /* Total Transformation Inc. app shell. Network first, saved copy as backup. */
-var CACHE="tti-v13-2026-11-29";
-var SHELL=["/","/services.html","/front-office.html","/ebooks.html","/case-study.html","/contact.html","/app.html","/field-kit.html","/field-kit/06-crew-capacity.html","/assets/field-kit.css","/assets/field-kit-intake.mjs","/kits.html","/second-start.html","/platform.html","/news.html","/offline.html","/assets/site.css","/assets/site.js","/assets/favicon.svg","/assets/icons/icon-192.png"];
+var CACHE="tti-v14-2026-11-29";
+var SHELL=["/","/services.html","/front-office.html","/ebooks.html","/case-study.html","/contact.html","/app.html","/field-kit.html","/field-kit/06-crew-capacity.html","/assets/field-kit.css","/assets/field-intake.css","/assets/field-kit-intake.mjs","/kits.html","/second-start.html","/platform.html","/news.html","/offline.html","/assets/site.css","/assets/site.js","/assets/favicon.svg","/assets/icons/icon-192.png"];
 self.addEventListener("install",function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return Promise.all(SHELL.map(function(u){return c.add(u).catch(function(){});}));}).then(function(){return self.skipWaiting();}));
 });

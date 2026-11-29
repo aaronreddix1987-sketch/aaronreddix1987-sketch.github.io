@@ -9,6 +9,7 @@ for (const trade of ["field","shop","appointment","other"]) {
     assert.equal(dest.pathname, "aaronreddix1987@gmail.com");
     assert.equal(dest.searchParams.get("subject"), "TTI Field Kit: business inquiry");
     assert.deepEqual([...dest.searchParams.keys()].sort(), ["body", "subject"]);
+    assert.match(dest.searchParams.get("body"), /free missed-call review from your AI Front Office team/);
     assert.match(dest.searchParams.get("body"), /Please reply to this request by email only/);
   }
 }
