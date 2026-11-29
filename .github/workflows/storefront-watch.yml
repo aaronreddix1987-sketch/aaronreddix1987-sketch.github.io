@@ -22,6 +22,8 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, Node 24
         with:
           persist-credentials: false
+      - name: Verify the consent-only email composer
+        run: node .github/scripts/test_field_kit_intake.mjs
       - name: Check live pages and every checkout link
         run: |
           set +e +o pipefail
@@ -54,7 +56,7 @@ jobs:
             esac
           }
           T=()
-          for p in "" services.html front-office.html case-study.html ebooks.html real-estate-agents.html checklist.html 'app.html?source=pwa' kits.html contact.html links.html thank-you.html whiteboard.html love-and-rehab.html sober-living/ assets/site.css assets/site.js manifest.webmanifest sw.js assets/icons/icon-192.png assets/icons/icon-512.png platform.html news.html privacy.html terms.html start.html board/ board/status.json; do T+=("$BASE/$p"); done
+          for p in "" services.html front-office.html case-study.html ebooks.html real-estate-agents.html checklist.html 'app.html?source=pwa' kits.html contact.html links.html thank-you.html whiteboard.html love-and-rehab.html sober-living/ assets/site.css assets/site.js assets/field-kit-intake.mjs assets/field-intake.css manifest.webmanifest sw.js assets/icons/icon-192.png assets/icons/icon-512.png platform.html news.html privacy.html terms.html start.html board/ board/status.json; do T+=("$BASE/$p"); done
           scan
           echo "Checkout links found: $n"
           download_status=$(python3 .github/scripts/check_download_assets.py . --live)

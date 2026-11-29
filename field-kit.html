@@ -6,7 +6,7 @@
 <link rel="canonical" href="https://aaronreddix1987-sketch.github.io/field-kit.html">
 <meta property="og:title" content="The Local Service Field Kit | Total Transformation Inc."><meta property="og:description" content="Ten free tools for the work between the first call and the final walkthrough. No login or checkout.">
 <meta name="theme-color" content="#0b0f14"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/field-kit.css">
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/field-kit.css"><link rel="stylesheet" href="/assets/field-intake.css">
 </head><body class="fk"><a class="skip" href="#main">Skip to content</a>
 <nav class="fk-nav" aria-label="Main"><div class="wrap"><a class="brand" href="/">Total <span>Transformation</span> Inc.</a><a class="back" href="/app.html">TTI app <span aria-hidden="true">↗</span></a></div></nav>
 <main id="main">
@@ -35,5 +35,17 @@
 <article id="tool-09"><span class="serial">09</span><div><p class="stage">Closing the job</p><h3>Return-visit register</h3><p>Assign unfinished items to a person and a deadline. Record the evidence that lets dispatch close each one.</p></div><a download href="/field-kit/09-return-visit-register.csv" aria-label="Download return-visit register CSV">Get CSV ↓</a></article>
 <article id="tool-10"><span class="serial">10</span><div><p class="stage">Reviewing the week</p><h3>Friday bottleneck scorecard</h3><p>Calculate arrival-window and closeout rates from your own counts, then choose one fix to test next week.</p></div><a download href="/field-kit/10-friday-review.txt" aria-label="Download Friday bottleneck scorecard TXT">Get TXT ↓</a></article>
 </div></div></section>
-<section class="fk-review" id="review"><div class="wrap"><p class="eyebrow">Optional / missed-call review</p><h2>Where do calls get stuck in your shop?</h2><p>If you want TTI to look at how a missed call reaches your crew, describe your process in an email or use the review form. No payment or setup is required. Leave out customer names, phone numbers and job records.</p><div class="fk-actions"><a class="btn" href="mailto:aaronreddix1987@gmail.com?subject=TTI%20Field%20Kit%3A%20business%20inquiry&amp;body=Hi%20TTI%2C%0A%0AWhen%20do%20calls%20usually%20go%20unanswered%20at%20my%20shop%3F%0A%5BDescribe%20the%20situation%20in%20a%20sentence%2C%20without%20customer%20details.%5D">Email TTI about my shop ↗</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSfFcQeT9CO8z6lH7MKFq6SOrwuEC948DP7dHGDuYSdMc6XMVQ/viewform">Use the missed-call review form ↗</a></div><p class="note">Email opens an editable draft. The alternative opens Google Forms. Neither is needed to get the files, and downloading does not subscribe you to anything.</p></div></section>
+<section class="fk-review" id="review"><div class="wrap"><p class="eyebrow">Optional / missed-call review</p><h2>Where do calls get stuck in your shop?</h2><p>Choose what happens in your business. We’ll turn your answers into an email asking TTI for one free review. No checkout, phone call or customer records.</p>
+<div id="kit-intake" class="kit-intake" hidden>
+<div class="k-fields">
+<label for="kit-trade">What kind of shop do you run?
+<select id="kit-trade"><option value="">Choose your business</option><option value="field">Field or home services</option><option value="shop">Repair or auto shop</option><option value="appointment">Appointment-based business</option><option value="other">Another local business</option></select></label>
+<label for="kit-gap">When are calls most often missed?
+<select id="kit-gap"><option value="">Choose the sticking point</option><option value="job">During jobs or appointments</option><option value="after">After hours</option><option value="handoff">Between people or shifts</option><option value="unknown">We don’t track that yet</option></select></label>
+</div>
+<label class="k-consent"><input type="checkbox" id="kit-permit"> TTI may reply to this request by email. No marketing list, calls or texts.</label>
+<div class="k-actions"><a class="btn" id="kit-compose" aria-disabled="true" role="link" tabindex="0">Open my email draft ↗</a><p class="k-status" id="kit-status" role="status">Choose both answers and allow an email reply to continue.</p></div>
+</div>
+<div class="fk-actions"><a href="mailto:aaronreddix1987@gmail.com?subject=TTI%20Field%20Kit%3A%20business%20inquiry">Write an email instead ↗</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSfFcQeT9CO8z6lH7MKFq6SOrwuEC948DP7dHGDuYSdMc6XMVQ/viewform">Use the missed-call review form ↗</a></div><p class="note">No mail app? Use the review form. Nothing is sent from this page. To request a reply, press Send in your mail app or Submit on the form. Downloads never subscribe you.</p></div></section>
+<script type="module" src="/assets/field-kit-intake.mjs"></script>
 </main><footer><div class="wrap"><a class="brand" href="/">Total <span>Transformation</span> Inc.</a><div class="fk-footer"><a href="/start-here.html">Start here</a><a href="/app.html">TTI app</a><a href="/privacy.html">Privacy</a><a href="#main">Back to top ↑</a></div></div></footer></body></html>
