@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Missed-Call Cost Calculator for Small Businesses | Total Transformation Inc.</title>
+<meta name="description" content="Free calculator. Enter how many calls your shop misses, how many would have booked and your average job. See what missed calls may cost per month. No signup.">
+<link rel="canonical" href="https://aaronreddix1987-sketch.github.io/missed-call-calculator.html">
+<meta property="og:title" content="Free Missed-Call Cost Calculator for Small Businesses | Total Transformation Inc.">
+<meta property="og:description" content="Free calculator. Enter how many calls your shop misses, how many would have booked and your average job. See what missed calls may cost per month. No signup.">
+<meta property="og:image" content="https://aaronreddix1987-sketch.github.io/assets/img/ceo-command-center.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TTI">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=zodiak@400,700&amp;display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Missed-Call Cost Calculator","url":"https://aaronreddix1987-sketch.github.io/missed-call-calculator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Total Transformation Inc."},"description":"Free calculator. Enter how many calls your shop misses, how many would have booked and your average job. See what missed calls may cost per month. No signup."}</script>
+<style>
+.calc{display:grid;grid-template-columns:1fr;gap:18px}
+.calc>*{grid-column:1/-1}
+.calc .field input{font-size:18px;min-height:52px}
+.calc .hint{color:var(--muted);font-size:13px}
+.result{display:grid;gap:14px;margin-top:8px}
+.result .big{font-family:Zodiak,serif;font-size:clamp(40px,7vw,64px);line-height:1;color:var(--gold-2);font-variant-numeric:tabular-nums}
+.result .row{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:12px;font-variant-numeric:tabular-nums}
+.result .row span:first-child{color:var(--muted)}
+.result .row b{font-family:inherit;font-size:18px;font-weight:700;color:var(--text);line-height:1.4;white-space:nowrap}
+.calc-err{color:#f0a08a;font-size:14px;min-height:20px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="/">Total <span>Transformation</span> Inc.</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div class="links" id="menu">
+      <a href="/platform.html">Platform</a><a href="/services.html">Services</a><a href="/front-office.html">Front Office</a><a href="/case-study.html">Case study</a><a href="/ebooks.html">Ebooks</a><a href="/kits.html">Kits</a><a href="/news.html">News</a><a href="/#story">Our story</a><a href="https://billing.stripe.com/p/login/bJebJ1c050Q932nfJ6gEg00" data-acct>My account</a>
+      <a class="btn" href="/ebooks.html?tti_from=calculator#lead-leak-calculator">See the $9 tracker</a>
+    </div>
+  </div>
+</nav>
+<main id="main">
+<header class="hero plain">
+  <div class="wrap">
+    <p class="eyebrow">Free tool · no signup</p>
+    <h1>What are missed calls <em>costing your shop</em>?</h1>
+    <p class="lead">Type in three numbers you already know. The calculator does the math. It is an estimate from your own numbers, not a promise.</p>
+  </div>
+</header>
+
+<section class="tight">
+  <div class="wrap split" style="align-items:start">
+    <form class="panel calc" id="calc" novalidate>
+      <p class="eyebrow">Your numbers</p>
+      <div class="field">
+        <label for="c-missed">Calls you miss in a normal week</label>
+        <input id="c-missed" name="missed" type="number" inputmode="numeric" min="0" max="2000" step="1" value="5" aria-describedby="h-missed">
+        <span class="hint" id="h-missed">Count the calls that went to voicemail or rang out.</span>
+      </div>
+      <div class="field">
+        <label for="c-rate">Out of 10 missed callers, how many would have booked?</label>
+        <input id="c-rate" name="rate" type="number" inputmode="numeric" min="0" max="10" step="1" value="3" aria-describedby="h-rate">
+        <span class="hint" id="h-rate">Your best guess. Use a number from 0 to 10.</span>
+      </div>
+      <div class="field">
+        <label for="c-job">Average job or sale, in dollars</label>
+        <input id="c-job" name="job" type="number" inputmode="decimal" min="0" max="1000000" step="1" value="250" aria-describedby="h-job">
+        <span class="hint" id="h-job">What a typical new customer pays the first time.</span>
+      </div>
+      <p class="calc-err" id="c-err" role="alert"></p>
+    </form>
+
+    <div class="panel" aria-live="polite">
+      <p class="eyebrow">Your estimate</p>
+      <div class="result">
+        <div>
+          <div class="big" id="r-month">$0</div>
+          <p class="note" style="margin-top:8px">possible sales missed each month</p>
+        </div>
+        <div class="row"><span>Missed calls each month</span><b id="r-calls">0</b></div>
+        <div class="row"><span>Jobs that may have booked</span><b id="r-jobs">0</b></div>
+        <div class="row"><span>Possible sales missed each year</span><b id="r-year">$0</b></div>
+      </div>
+      <p class="note">The math: missed calls a week × 52 ÷ 12 × your booking guess × your average job. The numbers shown at first are examples. Change them to yours.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">A guess is a start</p>
+      <h2>Now replace the guess with a real count.</h2>
+      <p>Most owners do not know how many calls they miss. For two weeks, write down every missed call, whether someone called back, and whether it booked. Then run the numbers again with what you counted.</p>
+    </div>
+    <div class="steps three">
+      <div class="step"><h3>Count</h3><p>Tally missed calls each day. Voicemails count. So do calls that rang while you were on a job.</p></div>
+      <div class="step"><h3>Follow up</h3><p>Note who called back and how long it took. A missed call that gets a fast callback is not always a lost job.</p></div>
+      <div class="step"><h3>Decide</h3><p>If the real number is small, you are done. If it is large, you know what fixing it is worth.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <p class="eyebrow">Want the count done for you on paper?</p>
+      <h2>The $9 Missed-Call Tracker</h2>
+      <p>A one-time $9 download from Total Transformation Inc. It gives you the two-week tally sheet and the same math, so you can track missed, returned and booked calls separately. No subscription. No phone changes.</p>
+      <p><a class="btn" href="/ebooks.html?tti_from=calculator#lead-leak-calculator">See the $9 tracker</a></p>
+      <p class="note">The calculator on this page stays free. We do not save the numbers you type. They never leave your phone or computer.</p>
+    </div>
+    <div class="panel">
+      <p class="eyebrow">Plain answers</p>
+      <h3 style="font-size:20px;margin:12px 0 6px">Is this what I am really losing?</h3>
+      <p>No one can know that from a web page. It shows what your own guesses add up to. Some missed callers call back or were never going to buy.</p>
+      <h3 style="font-size:20px;margin:18px 0 6px">Do I have to sign up?</h3>
+      <p>No. There is no form to send and no email to enter.</p>
+      <h3 style="font-size:20px;margin:18px 0 6px">Who made this?</h3>
+      <p>Total Transformation Inc., a small Los Angeles company that builds simple tools for local shops.</p>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <a href="/services.html">Services and prices</a>
+      <a href="/front-office.html">AI Front Office</a>
+      <a href="/case-study.html">Case study</a>
+      <a href="/missed-call-calculator.html">Free calculator</a>
+      <a href="https://buy.stripe.com/dRmeVdc057exbyTaoMgEg2r">Free checklist</a>
+      <a href="/ebooks.html">Ebooks</a>
+      <a href="/love-and-rehab.html">Love &amp; Rehab</a>
+      <a href="/sober-living/">Property owners</a>
+      <a href="/app.html">Get the app</a>
+      <a href="/contact.html">Contact</a>
+    
+      <a href="/platform.html">Platform</a>
+      <a href="https://billing.stripe.com/p/login/bJebJ1c050Q932nfJ6gEg00" data-acct>My account</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+      <a href="/news.html">News</a>
+    </div>
+    <div>© 2026 Total Transformation Inc. · Los Angeles, California</div>
+    <p class="fine">We do not guarantee income or results. Educational material is general information, not legal, financial or medical advice.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var money=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+  var num=function(el,min,max){var v=parseFloat(el.value);if(!isFinite(v))return null;if(v<min||v>max)return null;return v};
+  var counted=false;
+  function run(byUser){
+    var m=num($('c-missed'),0,2000),r=num($('c-rate'),0,10),j=num($('c-job'),0,1000000);
+    if(m===null||r===null||j===null){
+      $('c-err').textContent='Check your numbers. Missed calls 0 to 2,000. Booking guess 0 to 10. Average job $0 to $1,000,000.';
+      ['r-month','r-calls','r-jobs','r-year'].forEach(function(i){$(i).textContent='\u2014'});
+      return;
+    }
+    $('c-err').textContent='';
+    var calls=m*52/12, jobs=calls*(r/10), month=jobs*j;
+    $('r-calls').textContent=(Math.round(calls*10)/10).toLocaleString('en-US');
+    $('r-jobs').textContent=(Math.round(jobs*10)/10).toLocaleString('en-US');
+    $('r-month').textContent=money(month);
+    $('r-year').textContent=money(month*12);
+    if(byUser&&!counted){counted=true;try{
+      if(!navigator.webdriver&&localStorage.getItem('tti_nocount')!=='1'&&!sessionStorage.getItem('ttic_calc-used')){
+        sessionStorage.setItem('ttic_calc-used','1');
+        fetch('https://abacus.jasoncameron.dev/hit/tti-site-aaronreddix/calc-used',{mode:'cors',keepalive:true}).catch(function(){});
+      }}catch(e){}}
+  }
+  ['c-missed','c-rate','c-job'].forEach(function(i){$(i).addEventListener('input',function(){run(true)})});
+  $('calc').addEventListener('submit',function(e){e.preventDefault();run(true)});
+  run(false);
+})();
+</script>
+<script src="/assets/site.js" defer></script>
+
+<script src="/assets/tti-count.js" defer></script>
+</body>
+</html>
