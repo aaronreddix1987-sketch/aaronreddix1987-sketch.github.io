@@ -1,7 +1,7 @@
 {
- "updated_utc": "2026-11-28T20:54:51Z",
+ "updated_utc": "2026-11-29T02:03:06Z",
  "overall": "yellow",
- "headline": "2 late. 2 agents running. Sales not measured here.",
+ "headline": "1 late. 3 agents running. Sales not measured here.",
  "money": {
   "today_usd": null,
   "week_usd": null,
@@ -20,7 +20,7 @@
   },
   {
    "label": "Calls answered",
-   "n": 39
+   "n": 37
   },
   {
    "label": "Pay links sent",
@@ -72,10 +72,10 @@
   {
    "desk": "DM replies",
    "job": "Answers business messages on social",
-   "state": "waiting",
-   "overdue": true,
-   "last_run_utc": "2026-11-28T01:19:35Z",
-   "last_note": "Late: missed its last run",
+   "state": "ok",
+   "overdue": false,
+   "last_run_utc": "2026-11-29T01:19:00Z",
+   "last_note": "Messages answered 0, calls 0",
    "next_run_text": "Every day 9:15 AM, 5:15 PM"
   },
   {
@@ -266,6 +266,6 @@
  ],
  "site": {
   "up": true,
-  "checked_utc": "2026-11-28T20:54:51Z"
+  "checked_utc": "2026-11-29T02:03:06Z"
  }
 }
