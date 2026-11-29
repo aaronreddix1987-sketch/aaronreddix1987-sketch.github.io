@@ -13,6 +13,12 @@
     var SRC=['facebook','instagram','linkedin','tiktok','youtube','press','email','threads','x','google','nextdoor','reddit','podcast','qr'];
     var src=clean(q.get('utm_source')), content=clean(q.get('utm_content'),8);
     if(src&&SRC.indexOf(src)<0)src='other';
+    // Exact, known links for the Start Here funnel. Other links stay in the legacy total.
+    var checkoutType={
+      '/8x2bJ17JPeGZbyTdAYgEg2Q':'core-tracker',
+      '/9B63cv7JPbuN6ez7cAgEg0a':'core-pilot',
+      '/dRmeVdc057exbyTaoMgEg2r':'free-checklist'
+    };
     var hit=function(k){try{fetch(API+k,{mode:'cors',keepalive:true}).catch(function(){});}catch(e){}};
     var once=function(k){var s='ttic_'+k;if(sessionStorage.getItem(s))return;sessionStorage.setItem(s,'1');hit(k);};
     var fromCaseStudy=page==='ebooks'&&q.get('tti_from')==='case-study'&&location.hash==='#lead-leak-calculator';
@@ -28,8 +34,11 @@
     document.addEventListener('click',function(e){
       var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
       if(!a)return;var h=a.getAttribute('href')||'';
-      if(h.indexOf('buy.stripe.com')>-1){
+      if(/^https:\/\/buy\.stripe\.com\//i.test(h)){
+        var checkout=new URL(h);
+        var type=checkoutType[checkout.pathname.replace(/\/$/,'')];
         once('b-'+page);
+        if(type)once('b-'+type);
         if(fromCaseStudy&&a.hasAttribute('data-tti-tracker-campaign'))once('case-study-tracker-checkout-click');
         var s=sessionStorage.getItem('ttic_src');if(s)once('bs-'+s);
       }else if(h.indexOf('tel:')===0){once('t-'+page);}
