@@ -1,15 +1,33 @@
 """Check exact links even when the overall storefront link count is high."""
 
 import json
+import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import parse_qsl, urljoin, urlsplit
 
 BASE = "https://aaronreddix1987-sketch.github.io/"
 STRIPE = "https://buy.stripe.com/"
 ORDER_FORM = ("https://docs.google.com/forms/d/e/"
               "1FAIpQLSe5EXmXIk7sONLZcnOLSlwPWcLmsJutjFEXeI0FXkxiGxu1cA/viewform")
+PUBLIC_PARAMS = {"utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
+                 "client_reference_id", "locale", "prefilled_promo_code"}
+
+
+def public_stripe_route(u):
+    """Public CTAs must open shareable links, not an individual buyer's checkout or portal."""
+    if u.hostname not in {"buy.stripe.com", "billing.stripe.com", "invoice.stripe.com",
+                          "checkout.stripe.com"}:
+        return True
+    if u.scheme != "https" or u.netloc.lower() != u.hostname or u.fragment:
+        return False
+    if u.hostname == "billing.stripe.com":
+        return not u.query and bool(re.fullmatch(r"/p/login/[A-Za-z0-9]+/?", u.path))
+    if u.hostname == "buy.stripe.com":
+        return bool(re.fullmatch(r"/[A-Za-z0-9]+/?", u.path)) and all(
+            k in PUBLIC_PARAMS and "@" not in v for k, v in parse_qsl(u.query, keep_blank_values=True))
+    return False
 
 
 class Links(HTMLParser):
@@ -20,12 +38,15 @@ class Links(HTMLParser):
         self.page = page
         self.open = []
         self.links = []
+        self.has_nonpublic_stripe_route = False
         self.feed(html)
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == "a" and attrs.get("href"):
             u = urlsplit(urljoin(urljoin(BASE, self.page), attrs["href"]))
+            if not public_stripe_route(u):
+                self.has_nonpublic_stripe_route = True
             target = u._replace(query="").geturl()
             self.links.append((target, {section for _, section in self.open if section}))
         if tag not in self.VOID:
@@ -51,6 +72,14 @@ def main(directory):
     tracker_download = "dl/4305cc5a51c3/index.html"
     pages[tracker_download] = Links(tracker_download, (directory / tracker_download).read_text(encoding="utf-8"))
     problems = []
+    # Check each downloaded public page before stripping queries for the offer-route tests.
+    for path in sorted(directory.rglob("*.html")):
+        rel = path.relative_to(directory)
+        if any(part.startswith((".", "_")) or part == "node_modules" for part in rel.parts):
+            continue
+        parsed = pages.get(rel.as_posix()) or Links(rel.as_posix(), path.read_text(encoding="utf-8"))
+        if parsed.has_nonpublic_stripe_route:
+            problems.append(f"{rel}: replace the personalized or non-reusable Stripe link. URL withheld.")
     try:
         manifest = json.loads((directory / "manifest.webmanifest").read_text(encoding="utf-8"))
         if manifest.get("start_url") != "/app.html?source=pwa":
