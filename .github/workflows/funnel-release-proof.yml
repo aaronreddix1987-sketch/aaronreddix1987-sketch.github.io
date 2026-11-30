@@ -9,6 +9,7 @@ on:
       - missed-call-calculator.html
       - ebooks.html
       - app.html
+      - creative-desk.html
       - manifest.webmanifest
       - sw.js
       - assets/site.css

@@ -23,7 +23,7 @@ FORM = ("https://docs.google.com/forms/d/e/"
 EMAIL = "mailto:aaronreddix1987@gmail.com"
 FILES = (
     "start-here.html", "callback-demo.html", "missed-call-calculator.html", "ebooks.html",
-    "app.html", "manifest.webmanifest", "sw.js", "assets/site.css", "assets/site.js",
+    "app.html", "creative-desk.html", "manifest.webmanifest", "sw.js", "assets/site.css", "assets/site.js",
     "assets/tracker-campaign.js",
 )
 
@@ -61,10 +61,12 @@ def verify_routes(files):
 
     for target in ("callback-demo.html", "missed-call-calculator.html", f"ebooks.html#{TRACKER}"):
         require(pages["start-here.html"].has(BASE + target), f"Start Here lost {target}")
-    for target in ("start-here.html", f"start-here.html#{REVIEW}", f"ebooks.html#{TRACKER}"):
+    for target in ("start-here.html", f"start-here.html#{REVIEW}", f"ebooks.html#{TRACKER}", "creative-desk.html"):
         require(pages["app.html"].has(BASE + target), f"App navigation lost {target}")
     require(pages["callback-demo.html"].has(BASE + "app.html#callback-demo"),
             "The example lost its app return")
+    for target in ("app.html", f"start-here.html#{REVIEW}", f"ebooks.html#{TRACKER}"):
+        require(pages["creative-desk.html"].has(BASE + target), f"Creative Desk lost {target}")
 
     service = {url for url, ids in pages["start-here.html"].links if REVIEW in ids}
     require(service == {EMAIL, FORM}, "Service-review lane must contain only the approved email and form")
@@ -73,7 +75,7 @@ def verify_routes(files):
 
     manifest = json.loads(files["manifest.webmanifest"])
     require(manifest.get("start_url") == "/app.html?source=pwa", "App manifest lost its launch route")
-    for path in ("app.html", "start-here.html", "callback-demo.html", "missed-call-calculator.html"):
+    for path in ("app.html", "start-here.html", "callback-demo.html", "missed-call-calculator.html", "creative-desk.html"):
         require(f'"/{path}"'.encode() in files["sw.js"], f"Service worker shell lost {path}")
 
 
@@ -127,6 +129,7 @@ def main():
         "github_pages_run": run,
         "start_here": BASE + "start-here.html",
         "app": BASE + "app.html?source=pwa",
+        "creative_desk": BASE + "creative-desk.html",
         "digital_product": {"product": BASE + f"ebooks.html#{TRACKER}", "stripe_checkout": CHECKOUT},
         "service_lead": {"review_options": BASE + f"start-here.html#{REVIEW}",
                          "example": BASE + "callback-demo.html",
