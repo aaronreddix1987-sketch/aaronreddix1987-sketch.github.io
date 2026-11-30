@@ -23,7 +23,7 @@ FORM = ("https://docs.google.com/forms/d/e/"
 EMAIL = "mailto:aaronreddix1987@gmail.com"
 FILES = (
     "start-here.html", "callback-demo.html", "missed-call-calculator.html", "ebooks.html",
-    "app.html", "creative-desk.html", "manifest.webmanifest", "sw.js", "assets/site.css", "assets/site.js",
+    "app.html", "creative-desk.html", "platform.html", "manifest.webmanifest", "sw.js", "assets/site.css", "assets/site.js",
     "assets/tracker-campaign.js",
 )
 
@@ -67,6 +67,11 @@ def verify_routes(files):
             "The example lost its app return")
     for target in ("app.html", f"start-here.html#{REVIEW}", f"ebooks.html#{TRACKER}"):
         require(pages["creative-desk.html"].has(BASE + target), f"Creative Desk lost {target}")
+    platform = pages["platform.html"]
+    for section, target in (("agency-creative", "creative-desk.html"), ("local-services", "start-here.html")):
+        require(platform.has(BASE + target, section), f"Platform {section} lost {target}")
+    for anchor in ("ai-team-pack", "local-services"):
+        require(platform.has(BASE + f"platform.html#{anchor}"), f"Platform lost its {anchor} jump link")
 
     service = {url for url, ids in pages["start-here.html"].links if REVIEW in ids}
     require(service == {EMAIL, FORM}, "Service-review lane must contain only the approved email and form")
@@ -130,6 +135,8 @@ def main():
         "start_here": BASE + "start-here.html",
         "app": BASE + "app.html?source=pwa",
         "creative_desk": BASE + "creative-desk.html",
+        "platform_paths": {"agencies": BASE + "platform.html#ai-team-pack",
+                           "local_services": BASE + "platform.html#local-services"},
         "digital_product": {"product": BASE + f"ebooks.html#{TRACKER}", "stripe_checkout": CHECKOUT},
         "service_lead": {"review_options": BASE + f"start-here.html#{REVIEW}",
                          "example": BASE + "callback-demo.html",
