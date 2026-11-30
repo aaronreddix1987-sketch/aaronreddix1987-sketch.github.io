@@ -9,6 +9,8 @@ from urllib.parse import parse_qsl, urljoin, urlsplit
 
 BASE = "https://aaronreddix1987-sketch.github.io/"
 STRIPE = "https://buy.stripe.com/"
+PARTNER = "partner-implementation.html"
+PARTNER_EMAIL = "mailto:aaronreddix1987@gmail.com"
 ORDER_FORM = ("https://docs.google.com/forms/d/e/"
               "1FAIpQLSe5EXmXIk7sONLZcnOLSlwPWcLmsJutjFEXeI0FXkxiGxu1cA/viewform")
 PUBLIC_PARAMS = {"utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
@@ -63,15 +65,59 @@ class Links(HTMLParser):
                    for u, parents in self.links)
 
 
+class PartnerReview(Links):
+    def __init__(self, html):
+        self.review_hrefs = []
+        self.invalid = False
+        super().__init__(PARTNER, html)
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        if (tag in {"form", "input", "select", "textarea", "button", "iframe", "img",
+                    "script", "object", "embed"}
+                or attributes.keys() & {"src", "srcset"}
+                or any(key.startswith(("on", "data-tti")) for key in attributes)):
+            self.invalid = True
+        if tag == "a" and any(section == "partner-review" for _, section in self.open):
+            self.review_hrefs.append((attributes.get("href", ""), attributes.get("aria-describedby")))
+        super().handle_starttag(tag, attrs)
+
+
+def partner_problems(app, platform, partner_html):
+    """Share the release gate with the scheduled live watcher."""
+    problems = []
+    if not app.has(BASE + PARTNER):
+        problems.append("App home is missing the partner implementation entry.")
+    if not platform.has(BASE + PARTNER, "partner-implementation"):
+        problems.append("Platform is missing the partner implementation entry.")
+    partner = PartnerReview(partner_html)
+    if (partner.invalid or len(partner.review_hrefs) != 1
+            or [url for url, _ in partner.links] != [BASE + PARTNER + "#main",
+                                                    BASE + "platform.html#partner-implementation",
+                                                    PARTNER_EMAIL]):
+        return problems + ["Partner review must be email-only, with no embedded collection or tracking."]
+    href, warning = partner.review_hrefs[0]
+    mail = urlsplit(href)
+    if (warning != "partner-review-warning" or mail._replace(query="").geturl() != PARTNER_EMAIL
+            or parse_qsl(mail.query) != [
+                ("subject", "TTI Partner-Assisted Implementation Review"),
+                ("body", "Business website:\r\nNumber of locations:\r\nYour business role:\r\n"
+                         "Which office workflow needs implementation help?"),
+            ]):
+        problems.append("Partner review email lost the approved recipient or business-only draft.")
+    return problems
+
+
 def main(directory):
     pages = {
         page: Links(page, (directory / page).read_text(encoding="utf-8"))
         for page in ("app.html", "contact.html", "download-shop.html", "ebooks.html", "front-office.html",
-                     "kits.html", "thank-you.html", "website-intake.html")
+                     "kits.html", "platform.html", "thank-you.html", "website-intake.html")
     }
     tracker_download = "dl/4305cc5a51c3/index.html"
     pages[tracker_download] = Links(tracker_download, (directory / tracker_download).read_text(encoding="utf-8"))
-    problems = []
+    problems = partner_problems(pages["app.html"], pages["platform.html"],
+                                (directory / PARTNER).read_text(encoding="utf-8"))
     # Check each downloaded public page before stripping queries for the offer-route tests.
     for path in sorted(directory.rglob("*.html")):
         rel = path.relative_to(directory)
