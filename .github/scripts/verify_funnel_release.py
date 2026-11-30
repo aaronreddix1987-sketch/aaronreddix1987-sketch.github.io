@@ -25,9 +25,10 @@ FORM = ("https://docs.google.com/forms/d/e/"
 EMAIL = "mailto:aaronreddix1987@gmail.com"
 DENTAL = "dental-operations.html"
 DENTAL_WARNING = "Practice staff only. Do not send patient names, records, symptoms, or private information."
+PARTNER = "partner-implementation.html"
 FILES = (
     "start-here.html", "callback-demo.html", "missed-call-calculator.html", "ebooks.html",
-    "app.html", "creative-desk.html", "platform.html", DENTAL, "manifest.webmanifest", "sw.js", "assets/site.css", "assets/site.js",
+    "app.html", "creative-desk.html", "platform.html", DENTAL, PARTNER, "manifest.webmanifest", "sw.js", "assets/site.css", "assets/site.js",
     "assets/tracker-campaign.js",
 )
 
@@ -54,6 +55,23 @@ class DentalPage(HTMLParser):
     def handle_data(self, data):
         if data.strip() == DENTAL_WARNING:
             self.warning_seen = True
+
+
+class PartnerReview(Links):
+    def __init__(self, html):
+        self.review_hrefs = []
+        self.invalid = False
+        super().__init__(PARTNER, html)
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        if (tag in {"form", "input", "select", "textarea", "button", "iframe", "img", "script", "object", "embed"}
+                or attributes.keys() & {"src", "srcset"}
+                or any(key.startswith(("on", "data-tti")) for key in attributes)):
+            self.invalid = True
+        if tag == "a" and any(section == "partner-review" for _, section in self.open):
+            self.review_hrefs.append((attributes.get("href", ""), attributes.get("aria-describedby")))
+        super().handle_starttag(tag, attrs)
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -89,7 +107,7 @@ def verify_routes(files):
 
     for target in ("callback-demo.html", "missed-call-calculator.html", f"ebooks.html#{TRACKER}"):
         require(pages["start-here.html"].has(BASE + target), f"Start Here lost {target}")
-    for target in ("start-here.html", f"start-here.html#{REVIEW}", f"ebooks.html#{TRACKER}", "creative-desk.html", DENTAL):
+    for target in ("start-here.html", f"start-here.html#{REVIEW}", f"ebooks.html#{TRACKER}", "creative-desk.html", DENTAL, PARTNER):
         require(pages["app.html"].has(BASE + target), f"App navigation lost {target}")
     require(pages["callback-demo.html"].has(BASE + "app.html#callback-demo"),
             "The example lost its app return")
@@ -97,7 +115,7 @@ def verify_routes(files):
         require(pages["creative-desk.html"].has(BASE + target), f"Creative Desk lost {target}")
     platform = pages["platform.html"]
     for section, target in (("agency-creative", "creative-desk.html"), ("local-services", "start-here.html"),
-                            ("dental-operations", DENTAL)):
+                            ("dental-operations", DENTAL), ("partner-implementation", PARTNER)):
         require(platform.has(BASE + target, section), f"Platform {section} lost {target}")
     for anchor in ("ai-team-pack", "local-services", "dental-operations"):
         require(platform.has(BASE + f"platform.html#{anchor}"), f"Platform lost its {anchor} jump link")
@@ -118,6 +136,20 @@ def verify_routes(files):
         ("subject", "TTI Dental Operations Review"),
         ("body", "Practice website:\r\nLocations:\r\nYour business role:\r\nWhich office workflow needs a review?"),
     ], "Dental email must use the approved recipient and exact business-only draft")
+
+    partner = PartnerReview(files[PARTNER].decode())
+    require(not partner.invalid and len(partner.review_hrefs) == 1
+            and [url for url, _ in partner.links] == [BASE + PARTNER + "#main",
+                                                     BASE + "platform.html#partner-implementation", EMAIL],
+            "Partner review must be email-only, with no embedded collection or tracking")
+    href, warning = partner.review_hrefs[0]
+    mail = urlsplit(href)
+    require(warning == "partner-review-warning" and mail._replace(query="").geturl() == EMAIL
+            and parse_qsl(mail.query) == [
+                ("subject", "TTI Partner-Assisted Implementation Review"),
+                ("body", "Business website:\r\nNumber of locations:\r\nYour business role:\r\n"
+                         "Which office workflow needs implementation help?"),
+            ], "Partner review email must use the approved TTI recipient and business-only draft")
 
     manifest = json.loads(files["manifest.webmanifest"])
     require(manifest.get("start_url") == "/app.html?source=pwa", "App manifest lost its launch route")
@@ -177,6 +209,7 @@ def main():
         "app": BASE + "app.html?source=pwa",
         "creative_desk": BASE + "creative-desk.html",
         "dental_operations": BASE + DENTAL,
+        "partner_review": BASE + PARTNER,
         "platform_paths": {"agencies": BASE + "platform.html#ai-team-pack",
                            "local_services": BASE + "platform.html#local-services"},
         "digital_product": {"product": BASE + f"ebooks.html#{TRACKER}", "stripe_checkout": CHECKOUT},

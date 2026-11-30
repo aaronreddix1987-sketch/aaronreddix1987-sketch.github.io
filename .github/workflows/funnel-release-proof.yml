@@ -12,6 +12,7 @@ on:
       - creative-desk.html
       - platform.html
       - dental-operations.html
+      - partner-implementation.html
       - manifest.webmanifest
       - sw.js
       - assets/site.css
