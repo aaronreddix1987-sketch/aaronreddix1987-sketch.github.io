@@ -44,6 +44,8 @@
 .app-tile span{font-size:14px;color:var(--muted);line-height:1.4}
 .app-tile em{font-style:normal;margin-top:auto;font-weight:700;color:var(--gold-2);font-size:14px}
 .app-tile.wide{grid-column:1/-1;min-height:0}
+.app-tile.priority{border-color:var(--gold);background:linear-gradient(125deg,rgba(217,173,85,.13),transparent 70%),var(--surface)}
+.app-tile.priority b{font-family:Zodiak,Georgia,serif;font-size:23px}
 .install-card{margin-top:18px;padding:16px;border:1px solid var(--gold);border-radius:16px;background:var(--surface)}
 .install-card[hidden]{display:none}
 .app-tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
@@ -59,10 +61,11 @@ body.has-tabs{padding-bottom:78px}
     <h1>Total Transformation Inc. <em>in your pocket.</em></h1>
     <p class="lead">Take the free Local Service Field Kit to the next job, use the missed-call calculator or get in touch with TTI.</p>
     <nav class="app-tiles" aria-label="App home">
-      <a class="app-tile wide" href="/field-kit.html"><b>Free Local Service Field Kit</b><span>Ten editable tools, from voicemail recording cards to a crew handoff ticket. No login or checkout.</span><em>Open the Field Kit &rarr;</em></a>
+      <a class="app-tile wide priority" href="/start-here.html?tti_from=app" data-tti-step="start"><b>Fix missed calls</b><span>Get a free estimate, see how a callback works, or request a review. Start without making a phone call.</span><em>Find my next step &rarr;</em></a>
+      <a class="app-tile" href="/field-kit.html"><b>Free Local Service Field Kit</b><span>Ten editable tools, from voicemail recording cards to a crew handoff ticket. No login or checkout.</span><em>Open the Field Kit &rarr;</em></a>
       <a class="app-tile" id="callback-demo" href="/callback-demo.html"><b>Missed-call whiteboard</b><span>Follow one fictional repair request from a missed call to the shop’s callback. No phone call or signup.</span><em>See the example &rarr;</em></a>
       <a class="app-tile" href="/download-shop.html"><b>Download Shop</b><span>Search 74 guides, workbooks and templates. See the price and file format before checkout.</span><em>Browse the downloads &rarr;</em></a>
-      <a class="app-tile" href="/field-kit.html#review"><b>Free email review</b><span>Choose your shop and where calls get stuck. Get an editable request with no typing, checkout or phone call.</span><em>Build my request &rarr;</em></a>
+      <a class="app-tile" href="/start-here.html?tti_from=app#review-options"><b>Free missed-call review</b><span>Use a prepared email or a short web form. No phone call or checkout.</span><em>Choose how to ask &rarr;</em></a>
       <a class="app-tile" href="/missed-call-calculator.html"><b>Free Missed-Call Calculator</b><span>Three numbers. See what missed calls may add up to.</span><em>Free, no signup &rarr;</em></a>
       <a class="app-tile" href="/ebooks.html#lead-leak-calculator"><b>$9 Missed-Call Tracker</b><span>Estimate what missed calls may cost, with a 14-day log.</span><em>$9 one time &rarr;</em></a>
       <a class="app-tile" href="/kits.html"><b>Self-Help Kits</b><span>Credit, complaint, loan, tax-penalty and court templates. Not legal advice.</span><em>From $9 &rarr;</em></a>

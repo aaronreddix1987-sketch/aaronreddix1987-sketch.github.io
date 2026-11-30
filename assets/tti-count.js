@@ -46,6 +46,11 @@
     };
     var hit=function(k){try{fetch(API+k,{mode:'cors',keepalive:true}).catch(function(){});}catch(e){}};
     var once=function(k){var s='ttic_'+k;if(sessionStorage.getItem(s))return;sessionStorage.setItem(s,'1');hit(k);};
+    var funnelSteps={
+      index:['start'],
+      app:['start'],
+      'start-here':['estimate','example','review','review-email','tracker']
+    };
     var fromCaseStudy=page==='ebooks'&&q.get('tti_from')==='case-study'&&location.hash==='#lead-leak-calculator';
     once('all');
     once('p-'+page);
@@ -59,6 +64,8 @@
     document.addEventListener('click',function(e){
       var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
       if(!a)return;var h=a.getAttribute('href')||'';
+      var step=a.getAttribute('data-tti-step');
+      if(funnelSteps[page]&&funnelSteps[page].includes(step))once('flow-'+page+'-'+step);
       if(/^https:\/\/buy\.stripe\.com\//i.test(h)){
         var checkout=new URL(h);
         var type=checkoutType[checkout.pathname.replace(/\/$/,'')];
