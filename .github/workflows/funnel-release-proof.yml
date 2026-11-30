@@ -11,6 +11,7 @@ on:
       - app.html
       - creative-desk.html
       - platform.html
+      - dental-operations.html
       - manifest.webmanifest
       - sw.js
       - assets/site.css

@@ -5,8 +5,10 @@ import json
 import subprocess
 import sys
 import time
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.error import URLError
+from urllib.parse import parse_qsl, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from check_storefront_routes import BASE, Links, STRIPE
@@ -21,11 +23,37 @@ REVIEW = "review-options"
 FORM = ("https://docs.google.com/forms/d/e/"
         "1FAIpQLSfFcQeT9CO8z6lH7MKFq6SOrwuEC948DP7dHGDuYSdMc6XMVQ/viewform")
 EMAIL = "mailto:aaronreddix1987@gmail.com"
+DENTAL = "dental-operations.html"
+DENTAL_WARNING = "Practice staff only. Do not send patient names, records, symptoms, or private information."
 FILES = (
     "start-here.html", "callback-demo.html", "missed-call-calculator.html", "ebooks.html",
-    "app.html", "creative-desk.html", "platform.html", "manifest.webmanifest", "sw.js", "assets/site.css", "assets/site.js",
+    "app.html", "creative-desk.html", "platform.html", DENTAL, "manifest.webmanifest", "sw.js", "assets/site.css", "assets/site.js",
     "assets/tracker-campaign.js",
 )
+
+
+class DentalPage(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.anchors = []
+        self.disallowed = []
+        self.warning_seen = False
+        self.warning_before_cta = False
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if (tag in {"form", "input", "textarea", "select", "iframe", "script", "img", "object", "embed"}
+                or attrs.keys() & {"src", "srcset"}
+                or any(key.startswith("on") for key in attrs)):
+            self.disallowed.append(tag)
+        if tag == "a":
+            self.anchors.append(attrs.get("href"))
+            if attrs.get("href", "").startswith("mailto:"):
+                self.warning_before_cta = self.warning_seen and attrs.get("aria-describedby") == "review-warning"
+
+    def handle_data(self, data):
+        if data.strip() == DENTAL_WARNING:
+            self.warning_seen = True
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -61,16 +89,17 @@ def verify_routes(files):
 
     for target in ("callback-demo.html", "missed-call-calculator.html", f"ebooks.html#{TRACKER}"):
         require(pages["start-here.html"].has(BASE + target), f"Start Here lost {target}")
-    for target in ("start-here.html", f"start-here.html#{REVIEW}", f"ebooks.html#{TRACKER}", "creative-desk.html"):
+    for target in ("start-here.html", f"start-here.html#{REVIEW}", f"ebooks.html#{TRACKER}", "creative-desk.html", DENTAL):
         require(pages["app.html"].has(BASE + target), f"App navigation lost {target}")
     require(pages["callback-demo.html"].has(BASE + "app.html#callback-demo"),
             "The example lost its app return")
     for target in ("app.html", f"start-here.html#{REVIEW}", f"ebooks.html#{TRACKER}"):
         require(pages["creative-desk.html"].has(BASE + target), f"Creative Desk lost {target}")
     platform = pages["platform.html"]
-    for section, target in (("agency-creative", "creative-desk.html"), ("local-services", "start-here.html")):
+    for section, target in (("agency-creative", "creative-desk.html"), ("local-services", "start-here.html"),
+                            ("dental-operations", DENTAL)):
         require(platform.has(BASE + target, section), f"Platform {section} lost {target}")
-    for anchor in ("ai-team-pack", "local-services"):
+    for anchor in ("ai-team-pack", "local-services", "dental-operations"):
         require(platform.has(BASE + f"platform.html#{anchor}"), f"Platform lost its {anchor} jump link")
 
     service = {url for url, ids in pages["start-here.html"].links if REVIEW in ids}
@@ -78,9 +107,21 @@ def verify_routes(files):
     digital = {url for url, ids in pages["ebooks.html"].links if TRACKER in ids}
     require(digital == {CHECKOUT}, "Digital tracker lane must contain only the approved Stripe link")
 
+    dental = DentalPage()
+    dental.feed(files[DENTAL].decode())
+    require(not dental.disallowed and dental.warning_before_cta,
+            "Dental lane must show the privacy warning before its CTA and not collect data")
+    require(len(dental.anchors) == 3 and dental.anchors[:2] == ["#main", "/platform.html#dental-operations"],
+            "Dental lane has unexpected links or multiple CTAs")
+    mail = urlsplit(dental.anchors[2] or "")
+    require(mail._replace(query="").geturl() == EMAIL and parse_qsl(mail.query) == [
+        ("subject", "TTI Dental Operations Review"),
+        ("body", "Practice website:\r\nLocations:\r\nYour business role:\r\nWhich office workflow needs a review?"),
+    ], "Dental email must use the approved recipient and exact business-only draft")
+
     manifest = json.loads(files["manifest.webmanifest"])
     require(manifest.get("start_url") == "/app.html?source=pwa", "App manifest lost its launch route")
-    for path in ("app.html", "start-here.html", "callback-demo.html", "missed-call-calculator.html", "creative-desk.html"):
+    for path in ("app.html", "start-here.html", "callback-demo.html", "missed-call-calculator.html", "creative-desk.html", DENTAL):
         require(f'"/{path}"'.encode() in files["sw.js"], f"Service worker shell lost {path}")
 
 
@@ -135,13 +176,14 @@ def main():
         "start_here": BASE + "start-here.html",
         "app": BASE + "app.html?source=pwa",
         "creative_desk": BASE + "creative-desk.html",
+        "dental_operations": BASE + DENTAL,
         "platform_paths": {"agencies": BASE + "platform.html#ai-team-pack",
                            "local_services": BASE + "platform.html#local-services"},
         "digital_product": {"product": BASE + f"ebooks.html#{TRACKER}", "stripe_checkout": CHECKOUT},
         "service_lead": {"review_options": BASE + f"start-here.html#{REVIEW}",
                          "example": BASE + "callback-demo.html",
                          "calculator": BASE + "missed-call-calculator.html"},
-        "verification_scope": "Owned public pages and allowed CTA destinations; no checkout or lead submission.",
+        "verification_scope": "Owned public pages and allowed CTA destinations; no email, checkout, or lead submission.",
     }, indent=2))
 
 
