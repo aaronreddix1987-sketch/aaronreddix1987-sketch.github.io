@@ -1,5 +1,5 @@
 /* Total Transformation Inc. app shell. Network first, saved copy as backup. */
-var CACHE="tti-v15-2026-11-29";
+var CACHE="tti-v16-2026-11-29";
 var SHELL=["/","/services.html","/front-office.html","/ebooks.html","/case-study.html","/contact.html","/app.html","/field-kit.html","/field-kit/06-crew-capacity.html","/assets/field-kit.css","/assets/field-intake.css","/assets/field-kit-intake.mjs","/kits.html","/second-start.html","/platform.html","/news.html","/offline.html","/assets/site.css","/assets/site.js","/assets/favicon.svg","/assets/icons/icon-192.png"];
 SHELL.push("/download-shop.html","/assets/download-shop.css","/assets/download-shop.js");
 self.addEventListener("install",function(e){
@@ -14,7 +14,7 @@ self.addEventListener("fetch",function(e){
   var url=new URL(req.url);
   if(url.origin!==location.origin)return;
   if(url.pathname.indexOf("/dl/")===0||url.pathname.indexOf("/board/")===0||/\.json$/i.test(url.pathname)||/^\/(checkout|buy|access|download)\.html/.test(url.pathname)||url.pathname.indexOf("/sites/")===0||/\.(mp4|pdf|zip)$/i.test(url.pathname))return;
-  if(url.pathname.indexOf("/thank-you")===0||url.pathname.indexOf("/love-and-rehab-thank-you")===0)return;
+  if(url.pathname==="/order-download.html"||url.pathname.indexOf("/thank-you")===0||url.pathname.indexOf("/love-and-rehab-thank-you")===0)return;
   e.respondWith(
     fetch(req).then(function(res){
       if(res&&res.ok&&res.type==="basic"&&!url.search){var copy=res.clone();caches.open(CACHE).then(function(c){c.put(req,copy);});}

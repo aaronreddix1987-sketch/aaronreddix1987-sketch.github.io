@@ -66,7 +66,7 @@ class Links(HTMLParser):
 def main(directory):
     pages = {
         page: Links(page, (directory / page).read_text(encoding="utf-8"))
-        for page in ("app.html", "contact.html", "ebooks.html", "front-office.html",
+        for page in ("app.html", "contact.html", "download-shop.html", "ebooks.html", "front-office.html",
                      "kits.html", "thank-you.html", "website-intake.html")
     }
     tracker_download = "dl/4305cc5a51c3/index.html"
@@ -108,11 +108,12 @@ def main(directory):
 
     if not pages["contact.html"].has(ORDER_FORM, "order-help"):
         problems.append("Order help does not open the dedicated TTI form.")
-    for page in ("ebooks.html", "kits.html", "thank-you.html", "website-intake.html"):
+    for page in ("download-shop.html", "ebooks.html", "kits.html", "thank-you.html", "website-intake.html"):
         if not pages[page].has(BASE + "contact.html#order-help"):
             problems.append(f"{page} does not link to order help.")
-    if not pages[tracker_download].has(BASE + "contact.html#order-help", "main"):
-        problems.append("The $9 tracker download does not link to online order help.")
+    if ("data-tti-order-return=\"private-email\"" not in (directory / tracker_download).read_text()
+            or not pages[tracker_download].has(BASE + "contact.html#order-help", "main")):
+        problems.append("The $9 tracker return does not explain private email delivery and order help.")
 
     if problems:
         print("\n".join(problems))

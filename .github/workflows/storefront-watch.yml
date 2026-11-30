@@ -34,7 +34,7 @@ jobs:
           trap 'rm -rf "$pages"' EXIT
           scan() {
             mkdir -p "$pages/dl/4305cc5a51c3" "$pages/field-kit"
-            for p in "" ebooks.html real-estate-agents.html front-office.html services.html services-website.html start-here.html contact.html thank-you.html website-intake.html checklist.html links.html platform.html kits.html 'app.html?source=pwa' manifest.webmanifest dl/4305cc5a51c3/index.html field-kit.html news.html field-kit/tti-local-service-field-kit.zip; do
+            for p in "" download-shop.html ebooks.html real-estate-agents.html front-office.html services.html services-website.html start-here.html contact.html thank-you.html website-intake.html checklist.html links.html platform.html kits.html 'app.html?source=pwa' manifest.webmanifest dl/4305cc5a51c3/index.html field-kit.html news.html field-kit/tti-local-service-field-kit.zip; do
               name=${p%%\?*}
               get "$BASE/$p" > "$pages/${name:-index.html}"
             done

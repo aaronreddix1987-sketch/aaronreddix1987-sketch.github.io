@@ -1,5 +1,4 @@
-"""Check every versioned download page and PDF without printing access paths."""
-
+"""Keep paid return pages free of payloads and preserve the two free returns."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -8,63 +7,71 @@ from urllib.request import Request, urlopen
 
 from check_storefront_routes import BASE, Links
 
+FREE = {"d7417c1cc08d": "the-ai-company-map.pdf", "28c88d5f65aa": "ai-team-starter-kit.pdf"}
+MARKER = 'data-tti-order-return="private-email"'
+SAFE = {urljoin(BASE, path) for path in ("/", "/contact.html#order-help", "/download-shop.html")}
 
-def check_pair(root, page, base):
-    folder = page.parent
-    relative = folder.relative_to(root).as_posix() + "/"
-    pdfs = sorted(folder.glob("*.pdf"))
-    if not pdfs:
-        return "missing local PDF"
 
-    def verify_links(data):
-        parser = Links(relative, data)
-        return all(parser.has(urljoin(BASE, relative + pdf.name)) for pdf in pdfs)
+def paid_return(html):
+    links = Links("/", html).links
+    return MARKER in html and "<script" not in html.lower() and {link for link, _ in links} == SAFE
 
-    if not verify_links(page.read_text(encoding="utf-8")):
-        return "wrong or missing local PDF link"
-    for pdf in pdfs:
-        with pdf.open("rb") as data:
-            if data.read(5) != b"%PDF-":
-                return "invalid local PDF"
 
+def fetch(base, path, *, pdf=False):
+    headers = {"Range": "bytes=0-31"} if pdf else {}
+    with urlopen(Request(urljoin(base, path), headers=headers), timeout=15) as response:
+        if urlsplit(response.url).netloc != urlsplit(base).netloc:
+            raise ValueError("unexpected host")
+        return response.read(5 if pdf else 128_000)
+
+
+def verify(root, page, base):
+    slug = page.parent.name
+    relative = page.parent.relative_to(root).as_posix() + "/"
+    pdf = FREE.get(slug)
+    expected = {"index.html", pdf} if pdf else {"index.html"}
+    if {p.name for p in page.parent.iterdir()} != expected or any(
+        not p.is_file() or p.is_symlink() for p in page.parent.iterdir()
+    ):
+        return "unexpected files beside the return page"
+
+    def valid(html):
+        if pdf:
+            return MARKER not in html and Links(relative, html).has(urljoin(BASE, relative + pdf))
+        return paid_return(html)
+
+    if not valid(page.read_text()):
+        return "unsafe or missing local return"
+    if pdf:
+        with (page.parent / pdf).open("rb") as f:
+            if f.read(5) != b"%PDF-":
+                return "free PDF is invalid"
     if not base:
         return None
-    expected_host = urlsplit(base).netloc
     try:
-        with urlopen(urljoin(base, relative), timeout=12) as response:
-            if urlsplit(response.url).netloc != expected_host or not verify_links(
-                response.read(512_000).decode("utf-8")
-            ):
-                return "wrong or missing live PDF link"
-        for pdf in pdfs:
-            request = Request(
-                urljoin(base, relative + pdf.name), headers={"Range": "bytes=0-1023"}
-            )
-            with urlopen(request, timeout=12) as response:
-                if urlsplit(response.url).netloc != expected_host or response.read(5) != b"%PDF-":
-                    return "invalid live PDF"
+        if not valid(fetch(base, relative).decode("utf-8")):
+            return "unsafe or missing live return"
+        if pdf and fetch(base, relative + pdf, pdf=True) != b"%PDF-":
+            return "live free PDF is invalid"
     except (OSError, ValueError):
-        return "download path unreachable"
+        return "live return path unreachable"
     return None
 
 
 def scan(root, base):
     pages = sorted(root.glob("dl/*/index.html"))
-    if not pages:
-        print("No download pages found.")
+    if (len(pages) != 76 or not FREE.keys() <= {page.parent.name for page in pages}
+            or (root / "_build").exists() or not paid_return((root / "order-download.html").read_text())):
+        print("Unexpected storefront route partition or template.")
         return 1
     with ThreadPoolExecutor(max_workers=8) as pool:
-        results = list(pool.map(lambda p: check_pair(root, p, base), pages))
-    failures = {}
-    for result in results:
-        if result:
-            failures[result] = failures.get(result, 0) + 1
-    if failures:
-        print(f"Download assets: {sum(failures.values())}/{len(pages)} failed: " +
-              ", ".join(f"{count} {reason}" for reason, count in sorted(failures.items())))
-    else:
-        print(f"Download assets: {len(pages)} pages and their {'live' if base else 'local'} PDFs verified.")
-    return int(bool(failures))
+        results = list(pool.map(lambda p: verify(root, p, base), pages))
+    errors = sorted({result for result in results if result})
+    if errors:
+        print("Download protection check failed: " + ", ".join(errors))
+        return 1
+    print(f"{'Live' if base else 'Local'}: 74 paid return pages without files and 2 free downloads verified.")
+    return 0
 
 
 if __name__ == "__main__":
