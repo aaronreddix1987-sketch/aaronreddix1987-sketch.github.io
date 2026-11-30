@@ -11,6 +11,11 @@ on:
       - app.html
       - creative-desk.html
       - platform.html
+      - contact.html
+      - download-shop.html
+      - front-office.html
+      - services.html
+      - services-website.html
       - dental-operations.html
       - partner-implementation.html
       - manifest.webmanifest
@@ -39,6 +44,8 @@ jobs:
       - name: Verify this commit on GitHub Pages and return its URLs
         shell: bash
         run: |
+          python3 .github/scripts/check_storefront_routes.py .
+          python3 .github/scripts/check_download_assets.py .
           python3 .github/scripts/verify_funnel_release.py | tee "$RUNNER_TEMP/funnel-proof.json"
           {
             printf '%s\n' '### Verified TTI funnel routes' '```json'

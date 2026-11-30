@@ -33,16 +33,17 @@ jobs:
           pages=$(mktemp -d)
           trap 'rm -rf "$pages"' EXIT
           scan() {
-            mkdir -p "$pages/dl/4305cc5a51c3" "$pages/field-kit"
-            for p in "" download-shop.html ebooks.html real-estate-agents.html front-office.html services.html services-website.html start-here.html contact.html thank-you.html website-intake.html checklist.html links.html platform.html partner-implementation.html kits.html 'app.html?source=pwa' manifest.webmanifest dl/4305cc5a51c3/index.html field-kit.html news.html field-kit/tti-local-service-field-kit.zip; do
+            for p in "" download-shop.html ebooks.html start-here.html links.html partner-implementation.html 'app.html?source=pwa' manifest.webmanifest dl/4305cc5a51c3/index.html field-kit.html news.html field-kit/tti-local-service-field-kit.zip $(python3 .github/scripts/check_storefront_routes.py --review-pages); do
               name=${p%%\?*}
+              mkdir -p "$(dirname "$pages/${name:-index.html}")"
               get "$BASE/$p" > "$pages/${name:-index.html}"
             done
             links=$(grep -ohE "https://buy[.]stripe[.]com/[A-Za-z0-9]+" "$pages"/*.html | sort -u)
             n=$(printf '%s\n' "$links" | grep -c . || true)
-            LOWCOUNT=0; if [ "$n" -lt 40 ]; then LOWCOUNT=1; fi
+            LOWCOUNT=0; if [ "$n" -lt 74 ]; then LOWCOUNT=1; fi
             routes=$(python3 .github/scripts/check_storefront_routes.py "$pages" 2>/dev/null)
             ROUTE_FAIL=$?
+            [ "$ROUTE_FAIL" -eq 0 ] && routes=""
             if ! kit=$(python3 .github/scripts/check_field_kit.py "$pages"); then
               ROUTE_FAIL=1
               routes="${routes:+$routes$'\n'}${kit:-Could not verify the free Field Kit.}"

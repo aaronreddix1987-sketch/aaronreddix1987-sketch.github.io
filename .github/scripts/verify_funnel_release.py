@@ -28,7 +28,8 @@ DENTAL_WARNING = "Practice staff only. Do not send patient names, records, sympt
 FILES = (
     "start-here.html", "callback-demo.html", "missed-call-calculator.html", "ebooks.html",
     "app.html", "creative-desk.html", "platform.html", DENTAL, PARTNER, "manifest.webmanifest", "sw.js", "assets/site.css", "assets/site.js",
-    "assets/tracker-campaign.js",
+    "assets/tracker-campaign.js", "contact.html", "download-shop.html", "front-office.html",
+    "services.html", "services-website.html",
 )
 
 

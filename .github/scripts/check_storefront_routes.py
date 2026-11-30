@@ -1,8 +1,10 @@
 """Check exact links even when the overall storefront link count is high."""
 
+import hashlib
 import json
 import re
 import sys
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qsl, urljoin, urlsplit
@@ -13,6 +15,22 @@ PARTNER = "partner-implementation.html"
 PARTNER_EMAIL = "mailto:aaronreddix1987@gmail.com"
 ORDER_FORM = ("https://docs.google.com/forms/d/e/"
               "1FAIpQLSe5EXmXIk7sONLZcnOLSlwPWcLmsJutjFEXeI0FXkxiGxu1cA/viewform")
+PILOT_REVIEW = BASE + "start-here.html#review-options"
+SERVICE_REVIEW = BASE + "contact.html#service-review"
+PILOT_FORM = ("https://docs.google.com/forms/d/e/"
+              "1FAIpQLSfFcQeT9CO8z6lH7MKFq6SOrwuEC948DP7dHGDuYSdMc6XMVQ/viewform")
+HELD_PAYMENTS = {"9B63cv7JPbuN6ez7cAgEg0a", "6oUeVd4xDcyR46rdAYgEg2x", "9B64gz0hn9mF8mHbsQgEg2L"}
+# Hash of the approved 74 (accessible checkout label, exact checkout URL, displayed USD price) tuples.
+CATALOG_SHA256 = "9207c753421d10c9b43aaff0b070aded984d27974aeda7f183db1a9f6949cb28"
+REVIEW_PAGES = (
+    "10x-recovery-meeting.html", "10x-recovery.html", "404.html", "academy.html", "auto-shops.html",
+    "checklist.html", "cleaners.html", "contact.html", "dl/28c88d5f65aa/index.html",
+    "dl/d7417c1cc08d/index.html", "electricians.html", "front-office.html", "hvac.html", "kits.html",
+    "landscapers.html", "love-and-rehab.html", "movers.html", "platform.html", "plumbers.html",
+    "press.html", "privacy.html", "real-estate-agents.html", "roofers.html", "salons.html",
+    "services-website.html", "services.html", "start.html", "terms.html", "thank-you.html",
+    "website-intake.html", "whiteboard.html", "workshop.html",
+)
 PUBLIC_PARAMS = {"utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
                  "client_reference_id", "locale", "prefilled_promo_code"}
 
@@ -40,17 +58,27 @@ class Links(HTMLParser):
         self.page = page
         self.open = []
         self.links = []
+        self.service_review_hrefs = {}
+        self.review_has_collection = False
         self.has_nonpublic_stripe_route = False
         self.feed(html)
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        sections = {section for _, section in self.open if section}
+        if "service-review" in sections and (tag in {"form", "input", "select", "textarea", "button",
+                                                     "iframe", "img", "object", "embed", "script"}
+                                             or attrs.keys() & {"src", "srcset"}
+                                             or any(key.startswith("on") for key in attrs)):
+            self.review_has_collection = True
         if tag == "a" and attrs.get("href"):
             u = urlsplit(urljoin(urljoin(BASE, self.page), attrs["href"]))
             if not public_stripe_route(u):
                 self.has_nonpublic_stripe_route = True
             target = u._replace(query="").geturl()
-            self.links.append((target, {section for _, section in self.open if section}))
+            self.links.append((target, sections))
+            for section in sections & {"review-options", "service-review"}:
+                self.service_review_hrefs.setdefault(section, []).append(attrs["href"])
         if tag not in self.VOID:
             self.open.append((tag, attrs.get("id")))
 
@@ -108,24 +136,79 @@ def partner_problems(app, platform, partner_html):
     return problems
 
 
+def catalog_problems(html):
+    rows = re.findall(
+        r'<a aria-label="([^"]+)" href="(https://buy\.stripe\.com/[A-Za-z0-9]+)"'
+        r' rel="noreferrer"><span>\$(\d+) <small>USD</small>', html)
+    normalized = sorted((unescape(label), url, int(price)) for label, url, price in rows)
+    digest = hashlib.sha256(json.dumps(normalized, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+    card_count = len(re.findall(r'<article class="product"(?:\s|>)', html))
+    catalog_routes = [url for url, sections in Links("download-shop.html", html).links
+                      if "products" in sections and url.startswith(STRIPE)]
+    if (card_count != 74 or len({url for _, url, _ in rows}) != 74 or digest != CATALOG_SHA256
+            or sorted(catalog_routes) != sorted(url for _, url, _ in rows)
+            or any(price <= 0 or not label.endswith(f": checkout for ${price} USD")
+                   for label, _, price in normalized)):
+        return ["Download Shop must retain all 74 approved paid product cards with exact checkout URLs and prices."]
+    return []
+
+
+def service_problems(pages, html):
+    problems = []
+    for page in REVIEW_PAGES:
+        if not pages[page].has(PILOT_REVIEW):
+            problems.append(f"{page} is missing the approved pilot review link.")
+    for page, section, target in (("front-office.html", "offer", PILOT_REVIEW),
+                                  ("platform.html", "pilot", PILOT_REVIEW),
+                                  ("platform.html", "website", SERVICE_REVIEW),
+                                  ("platform.html", "clip-batch", SERVICE_REVIEW),
+                                  ("services.html", "front-office", PILOT_REVIEW),
+                                  ("services.html", "clips", SERVICE_REVIEW),
+                                  ("services-website.html", "main", SERVICE_REVIEW)):
+        if not pages[page].has(target, section):
+            problems.append(f"{page}#{section} is missing its approved no-payment review link.")
+    pilot_hrefs = pages["start-here.html"].service_review_hrefs.get("review-options", [])
+    pilot_mail = urlsplit(pilot_hrefs[0] if pilot_hrefs else "")
+    if (len(pilot_hrefs) != 2 or pilot_hrefs[1] != PILOT_FORM
+            or pilot_mail._replace(query="").geturl() != PARTNER_EMAIL
+            or parse_qsl(pilot_mail.query) != [("subject", "TTI missed-call review"),
+                                                ("body", "I'd like a free missed-call review for my business. "
+                                                 "Please reply to this email.")]
+            or "Optional · no payment" not in html["start-here.html"]):
+        problems.append("The pilot review must retain its approved no-payment email and form.")
+    contact = pages["contact.html"]
+    mail = [urlsplit(href) for href in contact.service_review_hrefs.get("service-review", [])]
+    if (contact.review_has_collection or len(mail) != 2
+            or any(m._replace(query="").geturl() != PARTNER_EMAIL for m in mail)
+            or [parse_qsl(m.query) for m in mail] != [[("subject", "TTI one-page website review")],
+                                                      [("subject", "TTI video clip review")]]
+            or "No payment. No card details, files or media links." not in html["contact.html"]):
+        problems.append("Website and clip review must use two approved email drafts without collecting files or payment.")
+    return problems
+
+
 def main(directory):
-    pages = {
-        page: Links(page, (directory / page).read_text(encoding="utf-8"))
-        for page in ("app.html", "contact.html", "download-shop.html", "ebooks.html", "front-office.html",
-                     "kits.html", "platform.html", "thank-you.html", "website-intake.html")
-    }
     tracker_download = "dl/4305cc5a51c3/index.html"
-    pages[tracker_download] = Links(tracker_download, (directory / tracker_download).read_text(encoding="utf-8"))
+    html = {page: (directory / page).read_text(encoding="utf-8") for page in
+            set(REVIEW_PAGES) | {"app.html", "download-shop.html", "ebooks.html", "start-here.html", tracker_download}}
+    pages = {page: Links(page, source) for page, source in html.items()}
     problems = partner_problems(pages["app.html"], pages["platform.html"],
                                 (directory / PARTNER).read_text(encoding="utf-8"))
+    problems += catalog_problems(html["download-shop.html"])
+    problems += service_problems(pages, html)
     # Check each downloaded public page before stripping queries for the offer-route tests.
     for path in sorted(directory.rglob("*.html")):
         rel = path.relative_to(directory)
         if any(part.startswith((".", "_")) or part == "node_modules" for part in rel.parts):
             continue
-        parsed = pages.get(rel.as_posix()) or Links(rel.as_posix(), path.read_text(encoding="utf-8"))
+        source = html.get(rel.as_posix())
+        if source is None:
+            source = path.read_text(encoding="utf-8")
+        parsed = pages.get(rel.as_posix()) or Links(rel.as_posix(), source)
         if parsed.has_nonpublic_stripe_route:
             problems.append(f"{rel}: replace the personalized or non-reusable Stripe link. URL withheld.")
+        if any(held in source for held in HELD_PAYMENTS):
+            problems.append(f"{rel}: a paused service checkout link returned. URL withheld.")
     try:
         manifest = json.loads((directory / "manifest.webmanifest").read_text(encoding="utf-8"))
         if manifest.get("start_url") != "/app.html?source=pwa":
@@ -140,7 +223,6 @@ def main(directory):
     offers = (
         ("ebooks.html", "lead-leak-calculator", "8x2bJ17JPeGZbyTdAYgEg2Q"),
         ("ebooks.html", "ai-front-desk-guide", "8x2bJ13tz42lcCXfJ6gEg1J"),
-        ("front-office.html", "offer", "9B63cv7JPbuN6ez7cAgEg0a"),
         ("kits.html", "agency-complaint-playbook", "7sYbJ16FLaqJeL5dAYgEg2X"),
         ("kits.html", "credit-dispute-letter-kit", "aFa9AT0hn1UdbyT1SggEg2Y"),
         ("kits.html", "mortgage-auto-loan-problem-kit", "aFaaEX0hn1UdfP968wgEg2Z"),
@@ -163,8 +245,13 @@ def main(directory):
 
     if problems:
         print("\n".join(problems))
+    else:
+        print("74 approved paid checkout cards and 3 review-only services verified; prior route checks passed.")
     return bool(problems)
 
 
 if __name__ == "__main__":
-    sys.exit(main(Path(sys.argv[1])))
+    if sys.argv[1:] == ["--review-pages"]:
+        print("\n".join(REVIEW_PAGES))
+    else:
+        sys.exit(main(Path(sys.argv[1])))
