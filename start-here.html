@@ -35,6 +35,15 @@
 .sh-film{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--gold-2);font-size:15px;text-underline-offset:4px}
 .sh-film svg{flex:none}
 .sh-support .note{margin-top:3px}
+.sh-studio{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px}
+@media (min-width:901px) and (max-width:1100px){
+  .sh-nav .menu-btn{display:inline-flex}
+  nav.sh-nav .links{display:none;position:absolute;left:0;right:0;top:66px;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 20px}
+  nav.sh-nav .links.open{display:flex}
+  nav.sh-nav .links a:not(.btn){display:block;padding:14px 4px;border-bottom:1px solid var(--line);font-size:17px;color:var(--text)}
+  nav.sh-nav .links .btn{margin-top:16px;padding:14px 18px;font-size:16px}
+}
+@media (max-width:1100px){nav.sh-nav .links{max-height:calc(100dvh - 66px);overflow-y:auto}}
 .sh-notice{grid-area:notice;min-width:0;margin:0;padding:clamp(14px,2.2vw,26px);border:1px solid #36404c;border-radius:22px;background:radial-gradient(#303743 1px,transparent 1px) 0 0/16px 16px,#101720;box-shadow:0 18px 48px #0005}
 .sh-notice figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:14px}
 .sh-notice figcaption b{color:var(--gold-2)}
@@ -82,12 +91,12 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="top" aria-label="Main">
+<nav class="top sh-nav" aria-label="Main">
   <div class="wrap">
     <a class="brand" href="/">Total <span>Transformation</span> Inc.</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <div class="links" id="menu">
-      <a href="/start-here.html" aria-current="page">Start here</a><a href="/platform.html">Platform</a><a href="/services.html">Services</a><a href="/front-office.html">Front Office</a><a href="/case-study.html">Case study</a><a href="/ebooks.html">Ebooks</a><a href="/kits.html">Kits</a><a href="/news.html">News</a><a href="/#story">Our story</a><a href="https://billing.stripe.com/p/login/bJebJ1c050Q932nfJ6gEg00" data-acct>Customer billing</a>
+      <a href="/start-here.html" aria-current="page">Start here</a><a href="/learning-studio.html">Learning Studio</a><a href="/platform.html">Platform</a><a href="/services.html">Services</a><a href="/front-office.html">Front Office</a><a href="/case-study.html">Case study</a><a href="/ebooks.html">Ebooks</a><a href="/kits.html">Kits</a><a href="/news.html">News</a><a href="/#story">Our story</a><a href="https://billing.stripe.com/p/login/bJebJ1c050Q932nfJ6gEg00" data-acct>Customer billing</a>
       <a class="btn" href="/missed-call-calculator.html?tti_from=start-here">Free calculator</a>
     </div>
   </div>
@@ -122,6 +131,7 @@
     <div class="sh-support">
       <a class="sh-film" href="https://www.youtube.com/watch?v=xuPrOhVP0Tk"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path fill="currentColor" d="M4 2v10l8-5z"/></svg> Watch the 31-second Short</a>
       <p class="note"><a href="/missed-call-calculator.html?tti_from=start-here" data-tti-step="estimate">Use the free calculator</a>. No signup. Your numbers stay on your device.</p>
+      <p class="note"><a class="sh-studio" href="/learning-studio.html">Try the free callback lesson in TTI Learning Studio <span aria-hidden="true">&nbsp;→</span></a></p>
     </div>
   </div>
 </header>
@@ -258,6 +268,7 @@
       <a href="/front-office.html">AI Front Office</a>
       <a href="/case-study.html">Case study</a>
       <a href="/start-here.html">Start here</a>
+      <a href="/learning-studio.html">Learning Studio</a>
       <a href="/missed-call-calculator.html">Free calculator</a>
       <a href="https://buy.stripe.com/dRmeVdc057exbyTaoMgEg2r">Free checklist</a>
       <a href="/ebooks.html">Ebooks</a>

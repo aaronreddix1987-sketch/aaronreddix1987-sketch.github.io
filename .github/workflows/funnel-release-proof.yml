@@ -5,6 +5,11 @@ on:
     branches: [main]
     paths:
       - start-here.html
+      - learning-studio.html
+      - index.html
+      - sitemap.xml
+      - assets/learning-studio.css
+      - assets/learning-studio.js
       - callback-demo.html
       - missed-call-calculator.html
       - ebooks.html
@@ -26,12 +31,36 @@ on:
       - .github/scripts/check_storefront_routes.py
       - .github/scripts/verify_funnel_release.py
       - .github/workflows/funnel-release-proof.yml
+  pull_request:
+    branches: [main]
+    paths:
+      - learning-studio.html
+      - index.html
+      - start-here.html
+      - sitemap.xml
+      - assets/learning-studio.css
+      - assets/learning-studio.js
+      - .github/scripts/verify_funnel_release.py
+      - .github/workflows/funnel-release-proof.yml
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
+  verify-preview:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check committed site routes before release
+        run: |
+          python3 .github/scripts/check_storefront_routes.py .
+          python3 .github/scripts/check_download_assets.py .
+          python3 .github/scripts/verify_funnel_release.py --local-only
   verify:
     if: github.ref == 'refs/heads/main' && github.repository == 'aaronreddix1987-sketch/aaronreddix1987-sketch.github.io'
     runs-on: ubuntu-latest
