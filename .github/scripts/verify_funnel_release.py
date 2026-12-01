@@ -24,12 +24,14 @@ FORM = ("https://docs.google.com/forms/d/e/"
         "1FAIpQLSfFcQeT9CO8z6lH7MKFq6SOrwuEC948DP7dHGDuYSdMc6XMVQ/viewform")
 EMAIL = "mailto:aaronreddix1987@gmail.com"
 DENTAL = "dental-operations.html"
+STUDIO = "learning-studio.html"
 DENTAL_WARNING = "Practice staff only. Do not send patient names, records, symptoms, or private information."
 FILES = (
     "start-here.html", "callback-demo.html", "missed-call-calculator.html", "ebooks.html",
     "app.html", "creative-desk.html", "platform.html", DENTAL, PARTNER, "manifest.webmanifest", "sw.js", "assets/site.css", "assets/site.js",
     "assets/tracker-campaign.js", "contact.html", "download-shop.html", "front-office.html",
-    "services.html", "services-website.html",
+    "services.html", "services-website.html", STUDIO, "index.html", "sitemap.xml",
+    "assets/learning-studio.css", "assets/learning-studio.js",
 )
 
 
@@ -90,6 +92,21 @@ def verify_routes(files):
 
     for target in ("callback-demo.html", "missed-call-calculator.html", f"ebooks.html#{TRACKER}"):
         require(pages["start-here.html"].has(BASE + target), f"Start Here lost {target}")
+    for source in ("index.html", "start-here.html"):
+        require(pages[source].has(BASE + STUDIO), f"{source} lost its Learning Studio link")
+    studio = pages[STUDIO]
+    for target in (f"{STUDIO}#practice", "missed-call-calculator.html", "field-kit.html",
+                   "business-readiness.html", "workshop.html", "download-shop.html"):
+        require(studio.has(BASE + target), f"Learning Studio lost {target}")
+    studio_source = files[STUDIO].decode()
+    require(f'<link rel="canonical" href="{BASE}{STUDIO}">' in studio_source and
+            f'<meta property="og:url" content="{BASE}{STUDIO}">' in studio_source and
+            '<meta name="twitter:card"' in studio_source,
+            "Learning Studio lost its public share metadata")
+    require(f"<loc>{BASE}{STUDIO}</loc>".encode() in files["sitemap.xml"],
+            "Learning Studio is missing from the sitemap")
+    require(all(urlsplit(url).hostname == urlsplit(BASE).hostname for url, _ in studio.links),
+            "Learning Studio must link only to public TTI site routes")
     for target in ("start-here.html", f"start-here.html#{REVIEW}", f"ebooks.html#{TRACKER}", "creative-desk.html", DENTAL):
         require(pages["app.html"].has(BASE + target), f"App navigation lost {target}")
     require(pages["callback-demo.html"].has(BASE + "app.html#callback-demo"),
@@ -181,6 +198,7 @@ def main():
         "app": BASE + "app.html?source=pwa",
         "creative_desk": BASE + "creative-desk.html",
         "dental_operations": BASE + DENTAL,
+        "learning_studio": BASE + STUDIO,
         "partner_review": BASE + PARTNER,
         "platform_paths": {"agencies": BASE + "platform.html#ai-team-pack",
                            "local_services": BASE + "platform.html#local-services"},
