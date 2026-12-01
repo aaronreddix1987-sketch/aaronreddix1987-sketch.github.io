@@ -1,7 +1,7 @@
 {
- "updated_utc": "2026-11-30T11:32:06Z",
+ "updated_utc": "2026-12-01T01:57:49Z",
  "overall": "yellow",
- "headline": "3 working. 8 paused on purpose. 0 confirmed failures. 4 not confirmed. 1 waiting on an owner action. Sales not measured here.",
+ "headline": "4 working. 8 paused on purpose. 0 confirmed failures. 3 not confirmed. 1 waiting on an owner action. Sales not measured here.",
  "money": {
   "today_usd": null,
   "week_usd": null,
@@ -20,7 +20,7 @@
   },
   {
    "label": "Calls logged",
-   "n": 35
+   "n": 36
   },
   {
    "label": "Pay-link requests closed",
@@ -38,7 +38,7 @@
  "counts_7d": {
   "new_customers_live": null,
   "orders": null,
-  "leads": 3
+  "leads": 2
  },
  "paid_7d": null,
  "agents": [
@@ -74,17 +74,17 @@
    "job": "Answers business messages on social",
    "state": "ok",
    "overdue": false,
-   "last_run_utc": "2026-11-30T01:19:47Z",
+   "last_run_utc": "2026-12-01T01:22:26Z",
    "last_note": "Messages answered 0, calls 0",
    "next_run_text": "Every day 9:15 AM, 5:15 PM"
   },
   {
    "desk": "Email replies",
    "job": "Answers buyers who email in",
-   "state": "unknown",
+   "state": "ok",
    "overdue": false,
-   "last_run_utc": "2026-11-22T13:06:50Z",
-   "last_note": "On call as needed. No recent result to verify.",
+   "last_run_utc": "2026-11-30T20:11:50Z",
+   "last_note": "Replies 1",
    "next_run_text": "When an email comes in"
   },
   {
@@ -92,7 +92,7 @@
    "job": "Answers the phone 24/7",
    "state": "ok",
    "overdue": false,
-   "last_run_utc": "2026-11-30T03:14:38Z",
+   "last_run_utc": "2026-11-30T20:10:27Z",
    "last_note": "Latest phone check passed.",
    "next_run_text": "Always on"
   },
@@ -182,7 +182,7 @@
    "job": "GitHub checks for dedicated customer phone lines",
    "state": "ok",
    "overdue": false,
-   "last_run_utc": "2026-11-30T02:42:28Z",
+   "last_run_utc": "2026-11-30T12:23:29Z",
    "last_note": "Latest customer-line check passed.",
    "next_run_text": "Several times a day"
   }
@@ -275,6 +275,6 @@
  ],
  "site": {
   "up": true,
-  "checked_utc": "2026-11-30T11:32:06Z"
+  "checked_utc": "2026-12-01T01:57:49Z"
  }
 }
