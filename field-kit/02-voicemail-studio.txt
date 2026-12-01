@@ -1,0 +1,34 @@
+TTI FIELD KIT 02 | Voicemail recording cards
+
+Choose a card, replace the brackets, and read it into your existing voicemail.
+Only promise a review time your roster actually covers. Do not promise dispatch.
+
+BUSY ON A JOB
+"You've reached [shop]. We're helping another customer. Leave your name,
+callback number, neighborhood and the service you need. [Role] checks messages
+at [actual time window]. Please don't leave payment or access details."
+
+AFTER HOURS
+"Thanks for calling [shop]. We're closed until [day and time]. For a routine
+service request, leave [name, callback number and job type]. We'll check this
+mailbox [window]. This mailbox is not monitored for emergencies."
+
+TEMPORARY CLOSURE
+"You've reached [shop]. We're closed [dates]. For requests that can wait until
+[return day], leave a callback number and a short description. Otherwise, please
+contact another provider. We're not confirming appointments by voicemail."
+
+RECORDING SLATE
+Shop: __________  Coverage window: __________  Next update date: __________
+Voice owner: __________  Backup: __________  Approved by: __________
+
+WORKED EXAMPLE
+"Thanks for calling Cedar Yard Care. We're closed until Monday at 8. For routine
+yard work, leave your name, callback number and neighborhood. Our opening lead
+checks this mailbox between 8 and 8:30. Please don't leave gate codes."
+
+LISTEN-BACK TEST
+[ ] Call from a second phone with permission and leave a fictional test message.
+[ ] Can a listener repeat the shop name and the review window?
+[ ] Did the test reach the right mailbox? Remove the test once verified.
+[ ] Set a reminder to replace holiday hours before the next opening.

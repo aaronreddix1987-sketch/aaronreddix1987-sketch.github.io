@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One missed call, on the whiteboard | Total Transformation Inc.</title>
+<meta name="description" content="Follow a fictional repair request from a missed call to a sample intake email and a callback from the shop. No signup or phone call.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.demo-wrap{max-width:1080px;margin:auto;padding:0 20px}
+.demo-nav{border-bottom:1px solid var(--line)}
+.demo-nav .demo-wrap,.demo-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-nav a,.demo-foot a{display:inline-flex;align-items:center;min-height:44px}
+.demo-nav .brand{display:inline-block;line-height:44px;white-space:normal}.demo-nav .app-return{color:var(--gold-2)}
+.demo-intro{padding:clamp(28px,5vw,62px) 0 24px}
+.demo-intro h1{font-size:clamp(34px,5.5vw,64px);margin:8px 0 12px;max-width:17ch}
+.demo-intro>p:not(.eyebrow){max-width:58ch;color:var(--muted)}
+.board-sheet{background-color:#f6f4e9;background-image:radial-gradient(#d6d4c8 1px,transparent 1px);background-size:13px 13px;color:#202727;padding:clamp(16px,3vw,36px);border-radius:var(--r)}
+.board-sheet h2,.demo-ask h2{font-size:clamp(25px,3.3vw,36px);margin:0 0 18px}
+.board-steps{list-style:none;padding:0;display:flex;gap:12px;flex-wrap:wrap}
+.board-steps li{flex:1 1 220px;min-width:0;padding:16px;background:#fffef6;border:1px solid #bebfb0;border-top:4px solid #565f57;border-radius:4px;line-height:1.42}
+.board-steps li:nth-child(2){border-top-color:#aa7924}
+.board-steps li:last-child{border-top-color:#48715c}
+.board-steps small,.sheet-label{display:block;text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:700;color:#465047}
+.board-steps h3{font-size:23px;margin:6px 0 10px}
+.board-steps p{font-size:16px;margin:0}
+.board-steps dl{font-size:15px;margin:0}.board-steps dt,.board-steps dd{display:inline;margin:0}.board-steps dt{font-weight:700}
+.sheet-label{margin-bottom:5px}
+.demo-ask{padding:26px 0 16px}.demo-ask h2{margin-bottom:6px}.demo-ask p{max-width:61ch;color:var(--muted)}
+.demo-ask .btn{margin:14px 0 8px;white-space:normal;text-align:center}.demo-ask .note{overflow-wrap:anywhere}
+.demo-intro .jump{display:inline-flex;align-items:center;min-height:44px;color:var(--gold-2);text-underline-offset:4px}
+.demo-foot{padding:12px 0 24px;border-top:1px solid var(--line);font-size:16px;color:var(--gold-2)}
+.demo-foot p{margin:0}.demo-foot a{text-underline-offset:3px}
+@media(max-width:600px){.board-steps{flex-direction:column}.board-steps li{flex:auto}.demo-nav .brand{font-size:16px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to example</a>
+<nav class="demo-nav" aria-label="Navigation"><div class="demo-wrap"><a class="brand" href="/">Total <span>Transformation</span> Inc.</a><a class="app-return" href="/app.html#callback-demo">TTI app</a></div></nav>
+<main class="demo-wrap" id="main">
+  <header class="demo-intro">
+    <p class="eyebrow">AI Front Office / Field notes</p>
+    <h1>What happens after a missed call?</h1>
+    <p>Follow one repair request at Juniper Appliance, a fictional shop. This is a worked example, not a live line. No call is placed and no caller details are collected here.</p>
+    <a class="jump" href="#ask">Skip to the free review</a>
+  </header>
+  <section class="board-sheet" aria-labelledby="sheet">
+    <p class="sheet-label">Whiteboard 01 / Fictional example</p>
+    <h2 id="sheet">A dryer that won’t heat.</h2>
+    <ol class="board-steps" role="list">
+      <li><small>01 / Missed call</small><h3>The tech is on a job.</h3><p>The shop misses Sam’s call. On the forwarded call, Sam explains: “My dryer runs, but there’s no heat. Could someone call after three?”</p></li>
+      <li><small>02 / Intake email</small><h3>The shop gets a note.</h3><dl><div><dt>Subject:</dt> <dd>Dryer repair inquiry</dd></div><div><dt>Caller:</dt> <dd>Sam (fictional)</dd></div><div><dt>Issue:</dt> <dd>Runs without heat</dd></div><div><dt>Callback:</dt> <dd>After 3 p.m.; sample number omitted</dd></div></dl></li>
+      <li><small>03 / Business callback</small><h3>The tech takes over.</h3><p>After three, the tech calls Sam: “I saw your note about the dryer. What’s the model number?” The shop decides whether to offer a visit. Nothing is booked automatically.</p></li>
+    </ol>
+  </section>
+  <section class="demo-ask" aria-labelledby="ask">
+    <h2 id="ask">Would this fit your shop?</h2>
+    <p>Choose your kind of shop and where calls get missed. TTI’s free tool turns those two answers into an email you can review before sending. Leave customer details out.</p>
+    <a class="btn" href="/field-kit.html#review">Build my free review email</a>
+    <p class="note">Nothing is sent until you press Send in your email app. TTI can reply to that address about this request only. No checkout, texts or marketing list.</p>
+  </section>
+  <footer class="demo-foot"><p>Prefer to measure missed calls yourself? <a href="/ebooks.html?tti_from=whiteboard#lead-leak-calculator">See the $9 Missed-Call Tracker</a></p><p><a href="/field-kit.html#tool-02">Free voicemail recording cards</a></p></footer>
+</main>
+</body>
+</html>

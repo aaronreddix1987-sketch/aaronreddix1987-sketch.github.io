@@ -1,5 +1,6 @@
 name: TTI site health check
 # Checks live pages, download pages and every Stripe checkout link every 6 hours.
+# Reports the HTTP status for broken links and verifies unknown storefront URLs return 404.
 # A slow or flaky answer is retried. Something only counts as down after 3 misses about 3 minutes apart.
 # A real outage opens ONE plain issue (or adds a note to the open one). When all is well again, that issue is closed.
 on:
@@ -19,48 +20,101 @@ jobs:
       GH_REPO: ${{ github.repository }}
       TITLE: "Site check: something on the website is not opening"
     steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, Node 24
+        with:
+          persist-credentials: false
+      - name: Verify the consent-only email composer
+        run: node .github/scripts/test_field_kit_intake.mjs
       - name: Check live pages and every checkout link
         run: |
           set +e +o pipefail
           BASE=https://aaronreddix1987-sketch.github.io
-          get() { curl -sS -L --max-time 25 --retry 3 --retry-delay 5 --retry-all-errors --retry-max-time 90 "$1?hc=$RANDOM" 2>/dev/null || true; }
-          code() { curl -sS -o /dev/null -w "%{http_code}" -L --max-time 25 --retry 3 --retry-delay 5 --retry-all-errors --retry-max-time 90 "$1" 2>/dev/null || echo 000; }
+          MISSING_ROUTE="$BASE/tti-storefront-health-404-negative-control.txt"
+          get() { curl -fsS -L -G --data-urlencode "hc=$RANDOM" --max-time 25 --retry 3 --retry-delay 5 --retry-all-errors --retry-max-time 90 "$1" 2>/dev/null || true; }
+          code() { local status; status=$(curl -sS -o /dev/null -w "%{http_code}" -L --max-time 25 --retry 3 --retry-delay 5 --retry-all-errors --retry-max-time 90 "$1" 2>/dev/null) || status=000; printf '%s' "$status"; }
+          pages=$(mktemp -d)
+          trap 'rm -rf "$pages"' EXIT
+          scan() {
+            for p in "" download-shop.html ebooks.html start-here.html links.html partner-implementation.html 'app.html?source=pwa' manifest.webmanifest dl/4305cc5a51c3/index.html field-kit.html news.html field-kit/tti-local-service-field-kit.zip $(python3 .github/scripts/check_storefront_routes.py --review-pages); do
+              name=${p%%\?*}
+              mkdir -p "$(dirname "$pages/${name:-index.html}")"
+              get "$BASE/$p" > "$pages/${name:-index.html}"
+            done
+            links=$(grep -ohE "https://buy[.]stripe[.]com/[A-Za-z0-9]+" "$pages"/*.html | sort -u)
+            n=$(printf '%s\n' "$links" | grep -c . || true)
+            LOWCOUNT=0; if [ "$n" -lt 74 ]; then LOWCOUNT=1; fi
+            routes=$(python3 .github/scripts/check_storefront_routes.py "$pages" 2>/dev/null)
+            ROUTE_FAIL=$?
+            [ "$ROUTE_FAIL" -eq 0 ] && routes=""
+            if ! kit=$(python3 .github/scripts/check_field_kit.py "$pages"); then
+              ROUTE_FAIL=1
+              routes="${routes:+$routes$'\n'}${kit:-Could not verify the free Field Kit.}"
+            fi
+            if [ "$ROUTE_FAIL" -ne 0 ] && [ -z "$routes" ]; then routes="Could not verify the key app and checkout routes."; fi
+          }
+          label() {
+            case "$1" in
+              "$BASE"/dl/*) printf '%s' "a download page";;
+              *) printf '%s' "$1";;
+            esac
+          }
           T=()
-          for p in "" services.html front-office.html case-study.html ebooks.html real-estate-agents.html checklist.html app.html contact.html links.html thank-you.html whiteboard.html love-and-rehab.html sober-living/ assets/site.css assets/site.js manifest.webmanifest sw.js assets/icons/icon-192.png assets/icons/icon-512.png platform.html news.html privacy.html terms.html start.html board/ board/status.json; do T+=("$BASE/$p"); done
-          for p in 9bcde703c28c 4edf77a67509 1d80e4212a30 3887b712263b 9528cbc8e736 f4672d42c324 d036c293d460 13a7f2992d20 6abf0c05807b 28c88d5f65aa a49d15d0369d 4b24972250d4 3891106275d4 121e8e866a8e 7903404a0873 4844c08d29f1 013252a88ce5 d7417c1cc08d 2863b1fc5766 7719b86ab5cf 4305cc5a51c3; do T+=("$BASE/dl/$p/"); done
-          links=$(for p in "" ebooks.html real-estate-agents.html front-office.html services.html checklist.html links.html platform.html; do get "$BASE/$p"; done | grep -oE "https://buy\.stripe\.com/[A-Za-z0-9]+" | sort -u)
-          n=$(echo "$links" | grep -c . || true)
+          for p in "" download-shop.html checkout.html store.html 404.html start-here.html services.html front-office.html case-study.html ebooks.html real-estate-agents.html checklist.html 'app.html?source=pwa' kits.html contact.html links.html thank-you.html whiteboard.html love-and-rehab.html sober-living/ assets/site.css assets/site.js assets/field-kit-intake.mjs assets/field-intake.css manifest.webmanifest sw.js assets/icons/icon-192.png assets/icons/icon-512.png platform.html news.html privacy.html terms.html start.html board/ board/status.json; do T+=("$BASE/$p"); done
+          scan
           echo "Checkout links found: $n"
-          for u in $links; do T+=("$u"); done
-          LOWCOUNT=0; if [ "$n" -lt 40 ]; then LOWCOUNT=1; fi
+          download_status=$(python3 .github/scripts/check_download_assets.py . --live)
+          DOWNLOAD_FAIL=$?
+          printf '%s\n' "$download_status"
           todo=("${T[@]}")
+          declare -A seen_checkout=() miss_status=()
+          missing_code=000
           for round in 1 2 3; do
+            if [ "$round" -gt 1 ] && { [ "$LOWCOUNT" -eq 1 ] || [ "$ROUTE_FAIL" -ne 0 ]; }; then scan; fi
+            if [ "$round" -gt 1 ] && [ "$DOWNLOAD_FAIL" -ne 0 ]; then
+              download_status=$(python3 .github/scripts/check_download_assets.py . --live)
+              DOWNLOAD_FAIL=$?
+              printf '%s\n' "$download_status"
+            fi
+            for u in $links; do
+              if [ -z "${seen_checkout[$u]:-}" ]; then todo+=("$u"); seen_checkout[$u]=1; fi
+            done
             miss=()
             for u in "${todo[@]}"; do
               c=$(code "$u")
-              if echo "$c" | grep -qE "^[23]"; then [ $round -gt 1 ] && echo "OK on try $round  $c $u"; else echo "miss $round  $c $u"; miss+=("$u"); fi
+              if [[ "$c" =~ ^[23][0-9]{2}$ ]]; then
+                [ "$round" -gt 1 ] && echo "OK on try $round  $c $(label "$u")"
+              else
+                echo "miss $round  $c $(label "$u")"
+                miss+=("$u")
+                miss_status["$u"]=$c
+              fi
             done
-            if [ $LOWCOUNT -eq 1 ]; then
-              n=$(for p in "" ebooks.html real-estate-agents.html front-office.html services.html checklist.html links.html platform.html; do get "$BASE/$p"; done | grep -oE "https://buy\.stripe\.com/[A-Za-z0-9]+" | sort -u | grep -c . || true)
-              if [ "$n" -ge 40 ]; then LOWCOUNT=0; echo "Checkout link count OK on try $round: $n"; else echo "miss $round  only $n checkout links found"; fi
+            if [ "$missing_code" != 404 ]; then
+              missing_code=$(code "$MISSING_ROUTE")
+              echo "Missing-route probe: HTTP $missing_code (expected 404)"
             fi
-            if [ ${#miss[@]} -eq 0 ] && [ $LOWCOUNT -eq 0 ]; then break; fi
+            [ "$LOWCOUNT" -eq 1 ] && echo "miss $round  only $n checkout links found"
+            [ "$ROUTE_FAIL" -ne 0 ] && printf 'miss %s  %s\n' "$round" "$routes"
+            if [ ${#miss[@]} -eq 0 ] && [ "$missing_code" = 404 ] && [ "$LOWCOUNT" -eq 0 ] && [ "$ROUTE_FAIL" -eq 0 ] && [ "$DOWNLOAD_FAIL" -eq 0 ]; then break; fi
             todo=("${miss[@]}")
             if [ $round -lt 3 ]; then echo "Waiting 3 minutes, then checking the misses again"; sleep 180; fi
           done
           open=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number' 2>/dev/null || true)
-          if [ ${#miss[@]} -eq 0 ] && [ $LOWCOUNT -eq 0 ]; then
-            echo "All checks passed (${#T[@]} links)"
+          if [ ${#miss[@]} -eq 0 ] && [ "$missing_code" = 404 ] && [ "$LOWCOUNT" -eq 0 ] && [ "$ROUTE_FAIL" -eq 0 ] && [ "$DOWNLOAD_FAIL" -eq 0 ]; then
+            echo "All checks passed (${#T[@]} site links, ${#seen_checkout[@]} checkout links, expected 404, key offer routes and download assets)"
             if [ -n "$open" ]; then gh issue close "$open" --comment "All pages and checkout links open again. Checked $(date -u '+%Y-%m-%d %H:%M UTC')." || true; fi
             exit 0
           fi
-          body="The website check found something that did not open 3 times in a row, about 3 minutes apart.
+          body="The website check still found an unreachable page, missing checkout route or download asset problem after 3 tries.
 
           Checked: $(date -u '+%Y-%m-%d %H:%M UTC')
 
-          Not opening:
-          $(printf -- '- %s\n' "${miss[@]}")
+          Findings:
+          $(for u in "${miss[@]}"; do printf -- '- %s did not open (HTTP %s).\n' "$(label "$u")" "${miss_status[$u]}"; done)
+          $( [ "$missing_code" != 404 ] && printf -- '- A deliberately missing storefront URL returned HTTP %s, not 404.\n' "$missing_code" )
           $( [ $LOWCOUNT -eq 1 ] && echo "- Too few checkout links found on the sales pages ($n)." )
+          $( [ "$ROUTE_FAIL" -ne 0 ] && printf '%s\n' "$routes" | sed 's/^/- /' )
+          $( [ "$DOWNLOAD_FAIL" -ne 0 ] && printf -- '- %s\n' "${download_status:-Download asset check did not finish.}" )
 
           This issue closes by itself when everything opens again."
           if [ -n "$open" ]; then gh issue comment "$open" --body "$body"; else gh issue create --title "$TITLE" --body "$body"; fi

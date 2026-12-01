@@ -1,0 +1,32 @@
+TTI FIELD KIT 07 | Visit message cards
+
+Use only for an existing job through the customer's agreed channel. These are
+manual service messages, not bulk marketing. Never broadcast your customer list.
+
+CONFIRM A VISIT
+"Hi [name], [shop] here about job [reference]. We're holding [day] between
+[start] and [end] for [scope]. Please confirm that [access arrangement] works.
+If the window doesn't work, let us know before [practical cutoff]."
+
+RUNNING LATE
+"Hi [name], our crew can't make the original [time window] for [reference].
+The new estimated window is [start–end]. Does that still work? If not, we
+can look at [alternative]. We won't enter without the access you approved."
+
+NO ACCESS AT ARRIVAL
+"We're at the agreed meeting point for [reference] and can't reach [contact
+role]. How would you like to proceed? We can wait until [time allowed by
+shop policy]. Please don't send a gate or alarm code in this message."
+
+RESCHEDULE AGREED
+"Confirming your visit moved from [old date] to [new date and window].
+The agreed work is still [scope]. [Role] will update the work order."
+
+WORKED EXAMPLE
+"Hi Jo, Cedar Yard Care here about job Y-18. The crew is delayed. Instead
+of 1–2 pm, our new estimated arrival is 2:30–3 pm. Does that still work?
+If not, we can check Thursday morning."
+
+SEND CHECK: correct job and recipient / window verified / agreed channel /
+not a promotion. After sending, update the dispatcher and job record. If
+there's no reply, do not treat silence as approval for a material change.

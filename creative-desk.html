@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TTI Creative Desk | Total Transformation Inc.</title>
+<meta name="description" content="Make draft-only social posts for TTI's missed-call tracker or service review. Everything is generated in your browser.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.cd-nav{border-bottom:1px solid var(--line)}.cd-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.cd-nav .brand{white-space:normal}.cd-nav .back{flex:none;color:var(--gold-2);padding:9px 0}
+.cd-wrap{padding-top:clamp(26px,5vw,62px);padding-bottom:55px}
+.cd-intro h1{font-size:clamp(38px,7vw,65px);margin:8px 0 10px}.cd-intro .lead{color:var(--muted);max-width:62ch}
+.cd-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:18px;align-items:start;margin-top:23px}
+.cd-panel{min-width:0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:clamp(15px,2.5vw,25px)}
+.cd-panel h2{font-size:25px;margin-bottom:10px}.cd-panel label{display:block;font-weight:700;font-size:15px}
+.cd-panel select,.cd-panel textarea{display:block;width:100%;border:1px solid #485564;border-radius:9px;background:var(--bg);color:var(--text);font:inherit;font-size:16px;padding:9px 11px}
+.cd-panel select{min-height:44px;margin:4px 0 11px}.cd-panel textarea{resize:vertical;line-height:1.45;min-height:116px;margin:4px 0 14px}
+.cd-panel select:focus-visible,.cd-panel textarea:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+.cd-actions{display:flex;align-items:center;flex-wrap:wrap;gap:5px 14px;margin-top:7px}
+.cd-actions .btn{white-space:normal}.cd-actions a{color:var(--gold-2);font-size:14px;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:3px}
+#cd-pack{scroll-margin-top:16px}
+.cd-brief{margin-top:17px;padding-top:15px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.cd-brief strong{color:var(--text)}.cd-brief p+p{margin-top:7px}
+.cd-tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.cd-tools .btn{padding:10px 15px;font-size:14px;min-height:44px}
+.cd-target{font-size:14px;color:var(--muted);padding:11px 0 2px}.cd-target a{text-underline-offset:3px}
+.cd-status{min-height:26px;font-size:14px;color:var(--gold-2);margin-bottom:8px}
+.cd-guidance{font-size:14px;color:var(--muted);margin-top:13px}
+@media(max-width:720px){.cd-grid{grid-template-columns:1fr}.cd-nav .brand{font-size:16px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to Creative Desk</a>
+<nav class="cd-nav" aria-label="Navigation"><div class="wrap">
+  <a class="brand" href="/">Total <span>Transformation</span> Inc.</a>
+  <a class="back" href="/app.html">TTI app</a>
+</div></nav>
+<main id="main" class="wrap cd-wrap">
+  <header class="cd-intro">
+    <p class="eyebrow">TTI app · Draft only</p>
+    <h1>Creative Desk</h1>
+    <p class="lead">Choose one offer, one audience and one angle. Get editable drafts for X, TikTok, YouTube Shorts and a five-frame Instagram Story.</p>
+  </header>
+  <noscript><p class="note">Turn on JavaScript to generate drafts in this browser. Nothing is submitted.</p></noscript>
+  <div class="cd-grid" id="cd-app" hidden>
+    <div class="cd-panel">
+      <h2>Starter brief</h2>
+      <form id="cd-brief">
+        <label for="cd-lane">Funnel lane</label>
+        <select id="cd-lane">
+          <option value="tracker">$9 Missed-Call Tracker</option>
+          <option value="service">Free missed-call review</option>
+        </select>
+        <label for="cd-audience">Audience</label>
+        <select id="cd-audience">
+          <option value="shops">Local service shops</option>
+          <option value="repair">Appliance repair teams</option>
+          <option value="home">Home service crews</option>
+        </select>
+        <label for="cd-angle">Angle</label>
+        <select id="cd-angle">
+          <option value="owner">Give the callback an owner</option>
+          <option value="window">Set the callback window</option>
+          <option value="check">Check what got called back</option>
+        </select>
+        <label for="cd-hook">Hook</label>
+        <select id="cd-hook">
+          <option value="question">Ask a question</option>
+          <option value="scene">Put me in the scene</option>
+          <option value="tip">Lead with a practical tip</option>
+        </select>
+        <div class="cd-actions">
+          <button class="btn" type="submit">Generate draft pack</button>
+          <a href="#cd-pack">View drafts</a>
+        </div>
+      </form>
+      <div class="cd-brief">
+        <p><strong>Goal:</strong> <span id="cd-goal"></span></p>
+        <p><strong>Voice:</strong> Plain language. One useful idea and one next step. No testimonials, guarantees or invented results.</p>
+        <p><strong>Visuals:</strong> Use owned footage or generic props. Never use real caller details. Label fictional scenes.</p>
+      </div>
+    </div>
+    <div class="cd-panel" id="cd-pack">
+      <h2>Draft pack</h2>
+      <p class="cd-guidance">Edit any draft before sharing it. Changes stay in this tab until you copy or download them. Nothing is sent, scheduled or posted.</p>
+      <p class="cd-target" id="cd-target">One destination:
+        <a id="cd-tracker" href="https://aaronreddix1987-sketch.github.io/ebooks.html#lead-leak-calculator">Open the $9 tracker page</a>
+        <a id="cd-service" href="https://aaronreddix1987-sketch.github.io/start-here.html#review-options" hidden>Open free review options</a>
+      </p>
+      <div class="cd-tools">
+        <button type="button" class="btn ghost" id="cd-copy">Copy draft pack</button>
+        <button type="button" class="btn ghost" id="cd-download">Download text</button>
+      </div>
+      <p class="cd-status" id="cd-status" role="status"></p>
+      <label for="cd-x">X post <span id="cd-count"></span></label>
+      <textarea id="cd-x" rows="3"></textarea>
+      <label for="cd-tiktok">TikTok script</label>
+      <textarea id="cd-tiktok" rows="6"></textarea>
+      <label for="cd-youtube">YouTube Shorts script</label>
+      <textarea id="cd-youtube" rows="7"></textarea>
+      <label for="cd-story">Instagram Story (five frames)</label>
+      <textarea id="cd-story" rows="8"></textarea>
+    </div>
+  </div>
+</main>
+<script src="/assets/site.js" defer></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(`cd-${id}`);
+  const audiences = {
+    shops: { name: 'local service shops', scene: 'You’re finishing a job when the phone rings.' },
+    repair: { name: 'appliance repair teams', scene: 'You’re checking a dryer when the phone rings.' },
+    home: { name: 'home service crews', scene: 'Your crew is on a job when the phone rings.' }
+  };
+  const angles = {
+    owner: { title: 'Give the callback an owner', question: 'Who calls back when everyone is on a job?', tip: 'Put one name beside each missed call.', step: 'Write down who will call back, not just who called.' },
+    window: { title: 'Set the callback window', question: 'When did the caller ask you to call back?', tip: 'Put the callback window in the note.', step: 'If the caller asks for after three, write it next to the request.' },
+    check: { title: 'Check what got called back', question: 'Which missed calls are still waiting?', tip: 'Check the callback list before closing.', step: 'Mark each callback done or give it a next step before you leave.' }
+  };
+  const lanes = {
+    tracker: { goal: 'Show shop owners how to log missed calls for 14 days. The tracker is $9, one time.', action: 'See the $9 Missed-Call Tracker.', short: 'See the $9 tracker.' },
+    service: { goal: 'Invite owners to ask for an optional, free review. They choose whether to send an email or form.', action: 'See the free missed-call review options.', short: 'See the free review options.' }
+  };
+  const shots = ['Show an idle shop phone.', 'Show a blank paper callback log.', 'Write the next step in the log.', 'Finish on a plain TTI card.'];
+  const outputs = [['x', 'X post'], ['tiktok', 'TikTok script'], ['youtube', 'YouTube Shorts script'], ['story', 'Instagram Story (five frames)']];
+  let briefLine = '';
+
+  function count() {
+    const length = [...$('x').value].length;
+    $('count').textContent = `· ${length} characters${length > 280 ? ' (trim before posting)' : ''}`;
+  }
+
+  function generate() {
+    const laneKey = $('lane').value;
+    const lane = lanes[laneKey];
+    const audience = audiences[$('audience').value];
+    const angle = angles[$('angle').value];
+    const hookKey = $('hook').value;
+    const hook = { question: angle.question, scene: audience.scene, tip: angle.tip }[hookKey];
+    const link = $(laneKey).href;
+    const close = `${lane.action} ${link}`;
+    briefLine = `${$('lane').selectedOptions[0].text} | ${audience.name} | ${angle.title} | ${$('hook').selectedOptions[0].text}`;
+    $('tracker').hidden = laneKey !== 'tracker';
+    $('service').hidden = laneKey !== 'service';
+    $('goal').textContent = lane.goal;
+    $('x').value = `${hook} ${hookKey === 'tip' ? angle.step : angle.tip} ${lane.short} ${link}`;
+    $('tiktok').value = `0–3s · ${shots[0]} Say: “${hook}”\n4–10s · ${shots[1]} On-screen: “Fictional example.”\n11–20s · ${shots[2]} Say: “${angle.step}”\n21–28s · ${shots[3]} Say: “${lane.action}”\nCTA URL: ${link}`;
+    $('youtube').value = `Title: ${angle.title} | TTI\nOpen: “${hook}”\nMiddle: “${angle.step}” Show the note on a blank prop sheet marked “Fictional example.”\nClose: “${lane.action}”\nDescription: One callback habit for ${audience.name}. ${close}`;
+    $('story').value = `1 · Cover: ${hook}\n2 · Setup: ${audience.scene} Label the scene “Fictional example.”\n3 · Tip: ${angle.tip}\n4 · Try it: ${angle.step}\n5 · Link sticker: ${close}`;
+    $('status').textContent = 'Draft pack ready. Edit any format below.';
+    count();
+  }
+
+  function pack() {
+    return ['TTI Creative Desk: drafts only', briefLine, ...outputs.map(([id, label]) => `${label}\n${$(id).value}`)].join('\n\n') + '\n';
+  }
+
+  $('brief').addEventListener('submit', (event) => { event.preventDefault(); generate(); });
+  $('brief').addEventListener('change', () => { $('status').textContent = 'Brief changed. Generate again to replace the current drafts.'; });
+  $('x').addEventListener('input', count);
+  $('copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(pack());
+      $('status').textContent = 'Draft pack copied.';
+    } catch {
+      $('status').textContent = 'Clipboard unavailable here. Use Download text instead.';
+    }
+  });
+  $('download').addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([pack()], { type: 'text/plain;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'tti-creative-draft-pack.txt';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    $('status').textContent = 'Text download started.';
+  });
+  $('app').hidden = false;
+  generate();
+})();
+</script>
+</body>
+</html>
