@@ -1,5 +1,6 @@
 name: TTI site health check
 # Checks live pages, download pages and every Stripe checkout link every 6 hours.
+# Reports the HTTP status for broken links and verifies unknown storefront URLs return 404.
 # A slow or flaky answer is retried. Something only counts as down after 3 misses about 3 minutes apart.
 # A real outage opens ONE plain issue (or adds a note to the open one). When all is well again, that issue is closed.
 on:
@@ -28,8 +29,9 @@ jobs:
         run: |
           set +e +o pipefail
           BASE=https://aaronreddix1987-sketch.github.io
+          MISSING_ROUTE="$BASE/tti-storefront-health-404-negative-control.txt"
           get() { curl -fsS -L -G --data-urlencode "hc=$RANDOM" --max-time 25 --retry 3 --retry-delay 5 --retry-all-errors --retry-max-time 90 "$1" 2>/dev/null || true; }
-          code() { curl -sS -o /dev/null -w "%{http_code}" -L --max-time 25 --retry 3 --retry-delay 5 --retry-all-errors --retry-max-time 90 "$1" 2>/dev/null || echo 000; }
+          code() { local status; status=$(curl -sS -o /dev/null -w "%{http_code}" -L --max-time 25 --retry 3 --retry-delay 5 --retry-all-errors --retry-max-time 90 "$1" 2>/dev/null) || status=000; printf '%s' "$status"; }
           pages=$(mktemp -d)
           trap 'rm -rf "$pages"' EXIT
           scan() {
@@ -57,14 +59,15 @@ jobs:
             esac
           }
           T=()
-          for p in "" services.html front-office.html case-study.html ebooks.html real-estate-agents.html checklist.html 'app.html?source=pwa' kits.html contact.html links.html thank-you.html whiteboard.html love-and-rehab.html sober-living/ assets/site.css assets/site.js assets/field-kit-intake.mjs assets/field-intake.css manifest.webmanifest sw.js assets/icons/icon-192.png assets/icons/icon-512.png platform.html news.html privacy.html terms.html start.html board/ board/status.json; do T+=("$BASE/$p"); done
+          for p in "" download-shop.html checkout.html store.html 404.html start-here.html services.html front-office.html case-study.html ebooks.html real-estate-agents.html checklist.html 'app.html?source=pwa' kits.html contact.html links.html thank-you.html whiteboard.html love-and-rehab.html sober-living/ assets/site.css assets/site.js assets/field-kit-intake.mjs assets/field-intake.css manifest.webmanifest sw.js assets/icons/icon-192.png assets/icons/icon-512.png platform.html news.html privacy.html terms.html start.html board/ board/status.json; do T+=("$BASE/$p"); done
           scan
           echo "Checkout links found: $n"
           download_status=$(python3 .github/scripts/check_download_assets.py . --live)
           DOWNLOAD_FAIL=$?
           printf '%s\n' "$download_status"
           todo=("${T[@]}")
-          declare -A seen_checkout=()
+          declare -A seen_checkout=() miss_status=()
+          missing_code=000
           for round in 1 2 3; do
             if [ "$round" -gt 1 ] && { [ "$LOWCOUNT" -eq 1 ] || [ "$ROUTE_FAIL" -ne 0 ]; }; then scan; fi
             if [ "$round" -gt 1 ] && [ "$DOWNLOAD_FAIL" -ne 0 ]; then
@@ -78,17 +81,27 @@ jobs:
             miss=()
             for u in "${todo[@]}"; do
               c=$(code "$u")
-              if echo "$c" | grep -qE "^[23]"; then [ "$round" -gt 1 ] && echo "OK on try $round  $c $(label "$u")"; else echo "miss $round  $c $(label "$u")"; miss+=("$u"); fi
+              if [[ "$c" =~ ^[23][0-9]{2}$ ]]; then
+                [ "$round" -gt 1 ] && echo "OK on try $round  $c $(label "$u")"
+              else
+                echo "miss $round  $c $(label "$u")"
+                miss+=("$u")
+                miss_status["$u"]=$c
+              fi
             done
+            if [ "$missing_code" != 404 ]; then
+              missing_code=$(code "$MISSING_ROUTE")
+              echo "Missing-route probe: HTTP $missing_code (expected 404)"
+            fi
             [ "$LOWCOUNT" -eq 1 ] && echo "miss $round  only $n checkout links found"
             [ "$ROUTE_FAIL" -ne 0 ] && printf 'miss %s  %s\n' "$round" "$routes"
-            if [ ${#miss[@]} -eq 0 ] && [ "$LOWCOUNT" -eq 0 ] && [ "$ROUTE_FAIL" -eq 0 ] && [ "$DOWNLOAD_FAIL" -eq 0 ]; then break; fi
+            if [ ${#miss[@]} -eq 0 ] && [ "$missing_code" = 404 ] && [ "$LOWCOUNT" -eq 0 ] && [ "$ROUTE_FAIL" -eq 0 ] && [ "$DOWNLOAD_FAIL" -eq 0 ]; then break; fi
             todo=("${miss[@]}")
             if [ $round -lt 3 ]; then echo "Waiting 3 minutes, then checking the misses again"; sleep 180; fi
           done
           open=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number' 2>/dev/null || true)
-          if [ ${#miss[@]} -eq 0 ] && [ "$LOWCOUNT" -eq 0 ] && [ "$ROUTE_FAIL" -eq 0 ] && [ "$DOWNLOAD_FAIL" -eq 0 ]; then
-            echo "All checks passed (${#T[@]} site links, ${#seen_checkout[@]} checkout links, key offer routes and download assets)"
+          if [ ${#miss[@]} -eq 0 ] && [ "$missing_code" = 404 ] && [ "$LOWCOUNT" -eq 0 ] && [ "$ROUTE_FAIL" -eq 0 ] && [ "$DOWNLOAD_FAIL" -eq 0 ]; then
+            echo "All checks passed (${#T[@]} site links, ${#seen_checkout[@]} checkout links, expected 404, key offer routes and download assets)"
             if [ -n "$open" ]; then gh issue close "$open" --comment "All pages and checkout links open again. Checked $(date -u '+%Y-%m-%d %H:%M UTC')." || true; fi
             exit 0
           fi
@@ -97,7 +110,8 @@ jobs:
           Checked: $(date -u '+%Y-%m-%d %H:%M UTC')
 
           Findings:
-          $(for u in "${miss[@]}"; do printf -- '- %s did not open.\n' "$(label "$u")"; done)
+          $(for u in "${miss[@]}"; do printf -- '- %s did not open (HTTP %s).\n' "$(label "$u")" "${miss_status[$u]}"; done)
+          $( [ "$missing_code" != 404 ] && printf -- '- A deliberately missing storefront URL returned HTTP %s, not 404.\n' "$missing_code" )
           $( [ $LOWCOUNT -eq 1 ] && echo "- Too few checkout links found on the sales pages ($n)." )
           $( [ "$ROUTE_FAIL" -ne 0 ] && printf '%s\n' "$routes" | sed 's/^/- /' )
           $( [ "$DOWNLOAD_FAIL" -ne 0 ] && printf -- '- %s\n' "${download_status:-Download asset check did not finish.}" )
