@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-04T09:39:52Z",
+ "updated_utc": "2026-12-04T19:02:25Z",
  "overall": "yellow",
  "headline": "2 working. 8 paused on purpose. 0 confirmed failures. 5 not confirmed. 1 waiting on an owner action. Sales not measured here.",
  "money": {
@@ -20,7 +20,7 @@
   },
   {
    "label": "Calls logged",
-   "n": 57
+   "n": 60
   },
   {
    "label": "Pay-link requests closed",
@@ -92,7 +92,7 @@
    "job": "Answers the phone 24/7",
    "state": "ok",
    "overdue": false,
-   "last_run_utc": "2026-12-04T06:57:49Z",
+   "last_run_utc": "2026-12-04T15:51:58Z",
    "last_note": "Latest phone check passed.",
    "next_run_text": "Always on"
   },
@@ -182,7 +182,7 @@
    "job": "GitHub checks for dedicated customer phone lines",
    "state": "ok",
    "overdue": false,
-   "last_run_utc": "2026-12-03T18:49:09Z",
+   "last_run_utc": "2026-12-04T19:01:38Z",
    "last_note": "Latest customer-line check passed.",
    "next_run_text": "Several times a day"
   }
@@ -275,6 +275,6 @@
  ],
  "site": {
   "up": true,
-  "checked_utc": "2026-12-04T09:39:52Z"
+  "checked_utc": "2026-12-04T19:02:25Z"
  }
 }
