@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-07T00:12:06Z",
+ "updated_utc": "2026-12-07T08:02:27Z",
  "overall": "yellow",
  "headline": "2 working. 8 paused on purpose. 0 confirmed failures. 5 not confirmed. 1 waiting on an owner action. Sales not measured here.",
  "money": {
@@ -20,7 +20,7 @@
   },
   {
    "label": "Calls logged",
-   "n": 61
+   "n": 59
   },
   {
    "label": "Pay-link requests closed",
@@ -275,6 +275,6 @@
  ],
  "site": {
   "up": true,
-  "checked_utc": "2026-12-07T00:12:06Z"
+  "checked_utc": "2026-12-07T08:02:27Z"
  }
 }
