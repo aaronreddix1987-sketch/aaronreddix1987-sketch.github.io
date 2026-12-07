@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-06T17:51:18Z",
+ "updated_utc": "2026-12-07T00:12:06Z",
  "overall": "yellow",
  "headline": "2 working. 8 paused on purpose. 0 confirmed failures. 5 not confirmed. 1 waiting on an owner action. Sales not measured here.",
  "money": {
@@ -182,7 +182,7 @@
    "job": "GitHub checks for dedicated customer phone lines",
    "state": "ok",
    "overdue": false,
-   "last_run_utc": "2026-12-06T08:50:11Z",
+   "last_run_utc": "2026-12-07T00:10:38Z",
    "last_note": "Latest customer-line check passed.",
    "next_run_text": "Several times a day"
   }
@@ -275,6 +275,6 @@
  ],
  "site": {
   "up": true,
-  "checked_utc": "2026-12-06T17:51:18Z"
+  "checked_utc": "2026-12-07T00:12:06Z"
  }
 }
