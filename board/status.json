@@ -1,7 +1,7 @@
 {
- "updated_utc": "2026-12-09T05:41:13Z",
- "overall": "yellow",
- "headline": "2 working. 8 paused on purpose. 0 confirmed failures. 5 not confirmed. 1 waiting on an owner action. Sales not measured here.",
+ "updated_utc": "2026-12-09T20:52:47Z",
+ "overall": "red",
+ "headline": "1 working. 8 paused on purpose. 1 confirmed failure. 5 not confirmed. 1 waiting on an owner action. Sales not measured here.",
  "money": {
   "today_usd": null,
   "week_usd": null,
@@ -20,7 +20,7 @@
   },
   {
    "label": "Calls logged",
-   "n": 50
+   "n": 53
   },
   {
    "label": "Pay-link requests closed",
@@ -92,7 +92,7 @@
    "job": "Answers the phone 24/7",
    "state": "ok",
    "overdue": false,
-   "last_run_utc": "2026-12-09T01:13:43Z",
+   "last_run_utc": "2026-12-09T13:26:51Z",
    "last_note": "Latest phone check passed.",
    "next_run_text": "Always on"
   },
@@ -180,10 +180,10 @@
   {
    "desk": "Customer-line checks",
    "job": "GitHub checks for dedicated customer phone lines",
-   "state": "ok",
+   "state": "problem",
    "overdue": false,
-   "last_run_utc": "2026-12-09T04:45:35Z",
-   "last_note": "Latest customer-line check passed.",
+   "last_run_utc": "2026-12-09T18:55:23Z",
+   "last_note": "Latest customer-line check did not finish successfully.",
    "next_run_text": "Several times a day"
   }
  ],
@@ -275,6 +275,6 @@
  ],
  "site": {
   "up": true,
-  "checked_utc": "2026-12-09T05:41:13Z"
+  "checked_utc": "2026-12-09T20:52:47Z"
  }
 }
