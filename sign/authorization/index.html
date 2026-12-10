@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<title>Signature and Submission Authorization — Total Transformation Inc.</title>
+<style>
+  :root { --ink:#111; --line:#c9cdc9; --green:#0b3d2e; --muted:#5b6560; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#eef1ee; color:var(--ink);
+         font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .sheet { max-width:7.4in; margin:0 auto; background:#fff; padding:26px 22px 34px;
+           box-shadow:0 2px 18px rgba(0,0,0,.10); }
+  h1 { font-size:21px; margin:0 0 4px; letter-spacing:-.2px; }
+  .sub { font-size:12px; color:var(--muted); margin-bottom:22px; }
+  p { font-size:15px; line-height:1.55; margin:0 0 14px; }
+  .opt { display:flex; gap:10px; align-items:flex-start; font-size:14px; margin:16px 0; }
+  .opt input { width:22px; height:22px; margin-top:1px; accent-color:var(--green); flex:none; }
+  .sigwrap { position:relative; border:2px solid var(--ink); border-radius:6px; height:150px;
+             background:#fff; overflow:hidden; touch-action:none; }
+  #pad { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .hint { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+          color:#9aa39d; font-size:14px; pointer-events:none; text-align:center; padding:0 16px; }
+  .baseline { position:absolute; left:18px; right:18px; bottom:34px; border-bottom:1px solid var(--line); pointer-events:none; }
+  #typed { display:none; width:100%; height:100%; border:0; outline:none; text-align:center;
+           font-family:"Snell Roundhand","Segoe Script","Brush Script MT",cursive; font-size:40px;
+           background:transparent; color:var(--ink); }
+  .small { font-size:11px; color:var(--muted); margin-top:6px; }
+  .row { display:flex; gap:14px; margin-top:20px; flex-wrap:wrap; }
+  .row > div { flex:1 1 30%; min-width:120px; }
+  .row input { width:100%; border:0; border-bottom:1px solid var(--ink); font-size:15px;
+               padding:8px 2px; background:transparent; font-family:inherit; color:var(--ink); }
+  .lbl { font-size:11px; color:var(--muted); margin-top:5px; text-transform:uppercase; letter-spacing:.05em; }
+  .controls { display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; }
+  button { font:inherit; font-size:14px; font-weight:600; padding:12px 18px; border-radius:8px;
+           border:1.5px solid var(--green); background:#fff; color:var(--green); cursor:pointer; }
+  button.primary { background:var(--green); color:#fff; }
+  button.ghost { border-color:var(--line); color:var(--muted); }
+  .stamp { display:none; font-size:11px; color:var(--muted); margin-top:10px; }
+  .note { font-size:12px; color:var(--muted); margin-top:18px; line-height:1.5; }
+  .banner { background:#fff8e6; border:1px solid #e8d49a; border-radius:8px; padding:12px 14px;
+            font-size:13px; line-height:1.5; margin-bottom:20px; }
+  @media print {
+    body { background:#fff; }
+    .sheet { box-shadow:none; max-width:none; padding:0; }
+    .controls, .banner, .hint { display:none !important; }
+    .sigwrap { height:120px; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Signature and Submission Authorization</h1>
+  <div class="sub">Total Transformation Inc. &middot; California entity C4861952 &middot; 877 East 43rd Place, Los Angeles, CA 90011</div>
+
+  <div class="banner" id="banner">
+    This page is not finished until you sign in the box below. Draw your signature with a finger or
+    the mouse, or switch to a typed signature. Then tap <strong>Save signed PDF</strong>.
+  </div>
+
+  <p>By signing below I authorize Total Transformation Inc. to send unsigned preliminary vendor
+  materials to the County of Los Angeles for the two open solicitations, DPH-RFP-2026-005 and
+  RRCC-RFSQ-19-003, and to request an electronic signing route from each department.</p>
+
+  <p>I understand this is not a bid, not a proposal, not a certification of eligibility, and creates
+  no obligation on the County or on this company.</p>
+
+  <div class="opt">
+    <input type="checkbox" id="rep">
+    <label for="rep">Check if you also want a limited written authorization prepared for a named human representative.</label>
+  </div>
+
+  <div class="sigwrap" id="sigwrap">
+    <canvas id="pad"></canvas>
+    <div class="baseline"></div>
+    <input id="typed" type="text" placeholder="Type your full name" autocomplete="off">
+    <div class="hint" id="hint">Sign here with your finger or mouse</div>
+  </div>
+  <div class="small">Signature &mdash; <a href="#" id="toggle" style="color:var(--green)">switch to typed signature</a></div>
+
+  <div class="row">
+    <div><input id="name" value="Aaron T. Reddix"><div class="lbl">Printed name</div></div>
+    <div><input id="title" value="Chief Executive Officer"><div class="lbl">Title</div></div>
+    <div><input id="date"><div class="lbl">Date</div></div>
+  </div>
+
+  <div class="stamp" id="stamp"></div>
+
+  <div class="controls">
+    <button class="primary" id="save">Save signed PDF</button>
+    <button id="clear">Clear signature</button>
+    <button class="ghost" id="print">Print</button>
+  </div>
+
+  <div class="note">
+    Saving opens your print dialog. Choose <strong>Save as PDF</strong> (iPhone: pinch out on the
+    preview, then Share). The signed sheet keeps the signature, printed name, title, date and
+    timestamp. Nothing is submitted anywhere from this page.
+  </div>
+</div>
+
+<script>
+(function () {
+  var pad = document.getElementById('pad');
+  var wrap = document.getElementById('sigwrap');
+  var hint = document.getElementById('hint');
+  var typed = document.getElementById('typed');
+  var toggle = document.getElementById('toggle');
+  var stamp = document.getElementById('stamp');
+  var banner = document.getElementById('banner');
+  var ctx = pad.getContext('2d');
+  var drawing = false, hasInk = false, typedMode = false;
+
+  function fit() {
+    var r = wrap.getBoundingClientRect();
+    var dpr = window.devicePixelRatio || 1;
+    pad.width = Math.round(r.width * dpr);
+    pad.height = Math.round(r.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#111';
+  }
+  fit();
+  window.addEventListener('resize', function () { if (!hasInk) fit(); });
+
+  function pos(e) {
+    var r = pad.getBoundingClientRect();
+    var p = e.touches ? e.touches[0] : e;
+    return { x: p.clientX - r.left, y: p.clientY - r.top };
+  }
+  function start(e) {
+    if (typedMode) return;
+    drawing = true; hasInk = true;
+    hint.style.display = 'none';
+    var p = pos(e);
+    ctx.beginPath(); ctx.moveTo(p.x, p.y);
+    e.preventDefault();
+  }
+  function move(e) {
+    if (!drawing) return;
+    var p = pos(e);
+    ctx.lineTo(p.x, p.y); ctx.stroke();
+    e.preventDefault();
+  }
+  function end() { drawing = false; }
+
+  pad.addEventListener('pointerdown', start);
+  pad.addEventListener('pointermove', move);
+  window.addEventListener('pointerup', end);
+  pad.addEventListener('touchstart', start, { passive: false });
+  pad.addEventListener('touchmove', move, { passive: false });
+  pad.addEventListener('touchend', end);
+
+  document.getElementById('clear').addEventListener('click', function (e) {
+    e.preventDefault();
+    ctx.clearRect(0, 0, pad.width, pad.height);
+    hasInk = false; typed.value = '';
+    hint.style.display = typedMode ? 'none' : 'flex';
+    stamp.style.display = 'none';
+  });
+
+  toggle.addEventListener('click', function (e) {
+    e.preventDefault();
+    typedMode = !typedMode;
+    typed.style.display = typedMode ? 'block' : 'none';
+    pad.style.display = typedMode ? 'none' : 'block';
+    hint.style.display = typedMode ? 'none' : (hasInk ? 'none' : 'flex');
+    toggle.textContent = typedMode ? 'switch to drawn signature' : 'switch to typed signature';
+    if (typedMode) typed.focus();
+  });
+
+  function nowLocal() {
+    var d = new Date();
+    var t = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    return { date: d.toLocaleDateString('en-US'), time: t };
+  }
+  document.getElementById('date').value = nowLocal().date;
+
+  document.getElementById('save').addEventListener('click', function (e) {
+    e.preventDefault();
+    var signed = typedMode ? typed.value.trim().length > 2 : hasInk;
+    if (!signed) {
+      alert('There is no signature yet. Draw in the box, or switch to a typed signature and type your name.');
+      typedMode ? typed.focus() : null;
+      return;
+    }
+    var n = nowLocal();
+    stamp.style.display = 'block';
+    stamp.textContent = 'Signed ' + n.date + ' at ' + n.time +
+      (document.getElementById('rep').checked ? ' \u00b7 limited representative authorization requested' : '') +
+      ' \u00b7 Total Transformation Inc.';
+    banner.style.display = 'none';
+    window.print();
+  });
+
+  document.getElementById('print').addEventListener('click', function (e) {
+    e.preventDefault(); window.print();
+  });
+})();
+</script>
+</body>
+</html>
