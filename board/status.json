@@ -1,18 +1,18 @@
 {
- "updated_utc": "2026-12-10T04:00:50Z",
+ "updated_utc": "2026-12-10T04:45:11Z",
  "overall": "red",
- "headline": "1 working. 8 paused on purpose. 1 confirmed failure. 5 not confirmed. 1 waiting on an owner action. Sales not measured here.",
+ "headline": "1 working. 8 paused on purpose. 1 confirmed failure. 5 not confirmed. 1 waiting on an owner action. 0 verified sales in the measured total. The desk list on this board is from the earlier fleet; the current desks are tracked separately.",
  "money": {
-  "today_usd": null,
-  "week_usd": null,
-  "all_time_usd": null,
-  "sales_count_all_time": null,
-  "as_of_utc": null
+  "today_usd": 0,
+  "week_usd": 0,
+  "all_time_usd": 0,
+  "sales_count_all_time": 0,
+  "as_of_utc": "2026-12-10T04:45:11Z"
  },
  "funnel": [
   {
    "label": "Emails sent",
-   "n": null
+   "n": 14
   },
   {
    "label": "Replies",
@@ -32,7 +32,7 @@
   },
   {
    "label": "Delivered",
-   "n": null
+   "n": 0
   }
  ],
  "counts_7d": {
@@ -128,7 +128,7 @@
    "job": "Counts sales and flags stuck orders",
    "state": "off",
    "overdue": false,
-   "last_run_utc": "2026-12-10T03:17:24Z",
+   "last_run_utc": "2026-12-10T04:26:10Z",
    "last_note": "Paused on purpose to save credits or avoid duplicate work.",
    "next_run_text": null
   },
@@ -194,7 +194,7 @@
   "Call back the open business leads from the phone line",
   "Change your Google password",
   "Review and cancel the older Stripe Tax plan",
-  "Private checklist: 14 personal to-dos (not agent issues)"
+  "Private checklist: 15 personal to-dos (not agent issues)"
  ],
  "projects": [
   {
@@ -275,6 +275,6 @@
  ],
  "site": {
   "up": true,
-  "checked_utc": "2026-12-10T04:00:50Z"
+  "checked_utc": "2026-12-10T04:45:11Z"
  }
 }
