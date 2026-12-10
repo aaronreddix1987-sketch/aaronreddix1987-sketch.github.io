@@ -1,18 +1,18 @@
 {
- "updated_utc": "2026-12-10T04:45:11Z",
- "overall": "red",
- "headline": "1 working. 8 paused on purpose. 1 confirmed failure. 5 not confirmed. 1 waiting on an owner action. 0 verified sales in the measured total. The desk list on this board is from the earlier fleet; the current desks are tracked separately.",
+ "updated_utc": "2026-12-10T15:23:54Z",
+ "overall": "yellow",
+ "headline": "2 working. 8 paused on purpose. 0 confirmed failures. 5 not confirmed. 1 waiting on an owner action. 0 verified sales in the measured total. The desk list on this board is from the earlier fleet; the current desks are tracked separately.",
  "money": {
   "today_usd": 0,
   "week_usd": 0,
   "all_time_usd": 0,
   "sales_count_all_time": 0,
-  "as_of_utc": "2026-12-10T04:45:11Z"
+  "as_of_utc": "2026-12-10T15:23:54Z"
  },
  "funnel": [
   {
    "label": "Emails sent",
-   "n": 14
+   "n": 15
   },
   {
    "label": "Replies",
@@ -20,7 +20,7 @@
   },
   {
    "label": "Calls logged",
-   "n": 60
+   "n": 55
   },
   {
    "label": "Pay-link requests closed",
@@ -38,7 +38,7 @@
  "counts_7d": {
   "new_customers_live": null,
   "orders": null,
-  "leads": 2
+  "leads": 1
  },
  "paid_7d": null,
  "agents": [
@@ -92,7 +92,7 @@
    "job": "Answers the phone 24/7",
    "state": "ok",
    "overdue": false,
-   "last_run_utc": "2026-12-09T22:21:12Z",
+   "last_run_utc": "2026-12-10T04:58:47Z",
    "last_note": "Latest phone check passed.",
    "next_run_text": "Always on"
   },
@@ -180,10 +180,10 @@
   {
    "desk": "Customer-line checks",
    "job": "GitHub checks for dedicated customer phone lines",
-   "state": "problem",
+   "state": "ok",
    "overdue": false,
-   "last_run_utc": "2026-12-09T18:55:23Z",
-   "last_note": "Latest customer-line check did not finish successfully.",
+   "last_run_utc": "2026-12-10T08:16:41Z",
+   "last_note": "Latest customer-line check passed.",
    "next_run_text": "Several times a day"
   }
  ],
@@ -275,6 +275,6 @@
  ],
  "site": {
   "up": true,
-  "checked_utc": "2026-12-10T04:45:11Z"
+  "checked_utc": "2026-12-10T15:23:54Z"
  }
 }
