@@ -1,177 +1,280 @@
 {
- "updated_utc": "2026-12-10T04:05:00Z",
- "overall": "yellow",
- "headline": "No outside sales yet. One $27 payment, placed by the owner as a test, was delivered. 74 checkout links are live, 61 files are ready, orders are checked every 15 minutes, and 30 agents are active.",
+ "updated_utc": "2026-12-10T04:00:50Z",
+ "overall": "red",
+ "headline": "1 working. 8 paused on purpose. 1 confirmed failure. 5 not confirmed. 1 waiting on an owner action. Sales not measured here.",
  "money": {
-  "today_usd": 0,
-  "week_usd": 0,
-  "all_time_usd": 0,
-  "sales_count_all_time": 0,
-  "as_of_utc": "2026-12-10T04:05:00Z"
- },
- "reconciled": {
-  "note": "Only payments from someone other than the owner count as sales. Verified against Stripe live mode on 2026-12-10.",
-  "stripe_sessions_checked": 100,
-  "paid_sessions": 1,
-  "owner_test_payments": 1,
-  "owner_test_usd": 27,
-  "outside_payments": 0,
-  "deliveries_recorded": 1,
-  "delivery_ledger": "orders/fulfillment_ledger.jsonl"
+  "today_usd": null,
+  "week_usd": null,
+  "all_time_usd": null,
+  "sales_count_all_time": null,
+  "as_of_utc": null
  },
  "funnel": [
   {
-   "label": "Checkout links live",
-   "n": 74
+   "label": "Emails sent",
+   "n": null
   },
   {
-   "label": "Files ready to deliver",
-   "n": 61
+   "label": "Replies",
+   "n": null
   },
   {
-   "label": "Payments received",
-   "n": 1
+   "label": "Calls logged",
+   "n": 60
   },
   {
-   "label": "Files delivered",
-   "n": 1
-  },
-  {
-   "label": "Outside customers",
+   "label": "Pay-link requests closed",
    "n": 0
+  },
+  {
+   "label": "Paid",
+   "n": null
+  },
+  {
+   "label": "Delivered",
+   "n": null
   }
  ],
  "counts_7d": {
-  "new_customers_live": 0,
-  "orders": 1,
-  "leads": null
+  "new_customers_live": null,
+  "orders": null,
+  "leads": 2
  },
- "paid_7d": 0,
+ "paid_7d": null,
  "agents": [
   {
-   "desk": "Paid-order delivery",
-   "job": "Checks Stripe, emails the exact files bought, one ledger row per order",
-   "state": "ok",
+   "desk": "AI CEO",
+   "job": "Reads the log and sets the week's work",
+   "state": "off",
    "overdue": false,
-   "last_run_utc": "2026-12-10T03:48:45Z",
-   "last_note": "Ran clean. One order on file, one delivery recorded.",
-   "next_run_text": "Every 15 minutes"
+   "last_run_utc": "2026-11-22T10:27:34Z",
+   "last_note": "Paused on purpose to save credits or avoid duplicate work.",
+   "next_run_text": null
   },
   {
-   "desk": "Truth agent",
-   "job": "Tests one area of claims against evidence and corrects the file",
-   "state": "ok",
-   "overdue": false,
-   "last_run_utc": "2026-12-10T04:00:00Z",
-   "last_note": "Phone area checked: no test call logged, so both numbers stay unverified or owner-reported. Commit 194f848.",
-   "next_run_text": "Daily 6:40 AM"
-  },
-  {
-   "desk": "Learning agent",
-   "job": "Turns the last 24 hours of evidence into reusable lessons",
-   "state": "ok",
-   "overdue": false,
-   "last_run_utc": "2026-12-10T04:00:00Z",
-   "last_note": "Three lessons added from real commits and test results. Commit c87c7ee.",
-   "next_run_text": "Daily 6:20 AM"
-  },
-  {
-   "desk": "Closing desk",
-   "job": "Answers every customer and prospect email, one question, one next step",
-   "state": "waiting",
-   "overdue": false,
+   "desk": "Marketing",
+   "job": "Finds local businesses and emails them",
+   "state": "unknown",
+   "overdue": true,
    "last_run_utc": null,
-   "last_note": "Runs on incoming mail. No customer email has arrived since the last delivery.",
-   "next_run_text": "When a customer emails"
+   "last_note": "No scheduled check-in found. A failure is not confirmed.",
+   "next_run_text": "Mon-Sat 10:10 AM"
   },
   {
-   "desk": "Deals desk",
-   "job": "Lead brief, proposal and follow-up for open offers",
-   "state": "waiting",
-   "overdue": false,
-   "last_run_utc": null,
-   "last_note": "Three-touch follow-up: day 1, day 3, day 7, then stop.",
-   "next_run_text": "Mon to Sat 11:40 AM"
-  },
-  {
-   "desk": "Revenue count",
-   "job": "Counts what was actually paid, with IDs, never estimates",
-   "state": "waiting",
-   "overdue": false,
-   "last_run_utc": null,
-   "last_note": "Outside revenue is zero. The single $27 payment is the owner's own test.",
-   "next_run_text": "Daily 9:05 AM"
-  },
-  {
-   "desk": "Phone desk: Hayley",
-   "job": "Answers missed calls and takes a name, number and reason",
+   "desk": "Social posts",
+   "job": "Keeps Facebook and LinkedIn posts lined up",
    "state": "owner",
    "overdue": false,
-   "last_run_utc": null,
-   "last_note": "Owner reports 747-301-8586 is forwarded to the agent, with about three numbers forwarding. No test call has been received and logged, so it is not advertised as a tested demo.",
+   "last_run_utc": "2026-11-26T01:26:08Z",
+   "last_note": "Last update: Facebook queue checked; Instagram needed reconnecting.",
+   "next_run_text": "Every Friday 10:00 AM"
+  },
+  {
+   "desk": "DM replies",
+   "job": "Answers business messages on social",
+   "state": "unknown",
+   "overdue": true,
+   "last_run_utc": "2026-12-02T17:18:33Z",
+   "last_note": "No recent check-in. A missed run is not confirmed.",
+   "next_run_text": "Every day 9:15 AM, 5:15 PM"
+  },
+  {
+   "desk": "Email replies",
+   "job": "Answers buyers who email in",
+   "state": "unknown",
+   "overdue": false,
+   "last_run_utc": "2026-11-30T20:11:50Z",
+   "last_note": "On call as needed. No recent result to verify.",
+   "next_run_text": "When an email comes in"
+  },
+  {
+   "desk": "Phone desk",
+   "job": "Answers the phone 24/7",
+   "state": "ok",
+   "overdue": false,
+   "last_run_utc": "2026-12-09T22:21:12Z",
+   "last_note": "Latest phone check passed.",
    "next_run_text": "Always on"
   },
   {
-   "desk": "Social publisher",
-   "job": "Posts to the official TTI Facebook Page only",
+   "desk": "Phone pay links",
+   "job": "Emails a pay link when a caller asks",
    "state": "unknown",
    "overdue": false,
+   "last_run_utc": "2026-11-22T08:55:13Z",
+   "last_note": "On call as needed. No recent result to verify.",
+   "next_run_text": "When a caller asks"
+  },
+  {
+   "desk": "Orders",
+   "job": "Checks new payments and sets up customers",
+   "state": "off",
+   "overdue": false,
+   "last_run_utc": "2026-11-22T08:30:20Z",
+   "last_note": "Paused on purpose to save credits or avoid duplicate work.",
+   "next_run_text": null
+  },
+  {
+   "desk": "Websites",
+   "job": "Builds paid 1-page websites",
+   "state": "off",
+   "overdue": false,
    "last_run_utc": null,
-   "last_note": "Publishing is not connected in the current workspace. Not confirmed either way.",
-   "next_run_text": "Not confirmed"
+   "last_note": "Paused on purpose to save credits or avoid duplicate work.",
+   "next_run_text": null
+  },
+  {
+   "desk": "Money count",
+   "job": "Counts sales and flags stuck orders",
+   "state": "off",
+   "overdue": false,
+   "last_run_utc": "2026-12-10T03:17:24Z",
+   "last_note": "Paused on purpose to save credits or avoid duplicate work.",
+   "next_run_text": null
+  },
+  {
+   "desk": "Deals",
+   "job": "Follows up on open offers",
+   "state": "off",
+   "overdue": false,
+   "last_run_utc": "2026-11-22T09:15:27Z",
+   "last_note": "Paused on purpose to save credits or avoid duplicate work.",
+   "next_run_text": null
+  },
+  {
+   "desk": "Customer care",
+   "job": "Checks that customer lines work",
+   "state": "off",
+   "overdue": false,
+   "last_run_utc": "2026-11-22T09:15:46Z",
+   "last_note": "Paused on purpose to save credits or avoid duplicate work.",
+   "next_run_text": null
+  },
+  {
+   "desk": "Reports",
+   "job": "Writes the daily report",
+   "state": "off",
+   "overdue": false,
+   "last_run_utc": null,
+   "last_note": "Paused on purpose to save credits or avoid duplicate work.",
+   "next_run_text": null
+  },
+  {
+   "desk": "Agency outreach",
+   "job": "Emails agencies about partner work",
+   "state": "off",
+   "overdue": false,
+   "last_run_utc": null,
+   "last_note": "Paused on purpose to save credits or avoid duplicate work.",
+   "next_run_text": null
+  },
+  {
+   "desk": "Coach",
+   "job": "Reviews results and sharpens each desk",
+   "state": "unknown",
+   "overdue": true,
+   "last_run_utc": null,
+   "last_note": "No scheduled check-in found. A failure is not confirmed.",
+   "next_run_text": "Sundays 7:00 PM"
+  },
+  {
+   "desk": "Customer-line checks",
+   "job": "GitHub checks for dedicated customer phone lines",
+   "state": "problem",
+   "overdue": false,
+   "last_run_utc": "2026-12-09T18:55:23Z",
+   "last_note": "Latest customer-line check did not finish successfully.",
+   "next_run_text": "Several times a day"
   }
  ],
  "needs_you": [
-  "Make one test call to 747-301-8586 and tell me whether the message arrives. That turns the line from owner-reported to tested.",
-  "The live Hayley prompt is version 63 in the operations page but 65 to 66 in the audit. Confirm which is running.",
-  "Give the restricted Stripe read key only if you want on-site download links after payment. Email delivery works without it.",
-  "Set the Vapi auto-reload spending cap so the phone line cannot run up a bill.",
-  "Find the IRS EIN letter, or keep the EIN marked unverified."
+  "Enter the Gmail app password in the secure form for the outreach backup",
+  "Check Facebook posting permission and reconnect Instagram to the Page",
+  "Turn on Vapi auto-reload with a spending cap",
+  "Call back the open business leads from the phone line",
+  "Change your Google password",
+  "Review and cancel the older Stripe Tax plan",
+  "Private checklist: 14 personal to-dos (not agent issues)"
  ],
  "projects": [
   {
    "name": "Website and checkout",
    "status": "done",
-   "note": "Storefront live. 74 checkout links verified against Stripe live mode."
-  },
-  {
-   "name": "Paid-file delivery",
-   "status": "running",
-   "note": "Checked every 15 minutes. Exact files only, ledger row as the lock, 17 tests passing."
+   "note": "The storefront and checkout pages are set up."
   },
   {
    "name": "AI phone line",
-   "status": "waiting",
-   "note": "Owner-reported forwarding. Needs one test call before it is sold as working."
-  },
-  {
-   "name": "Agent team",
    "status": "running",
-   "note": "30 active agents on 28 schedules. Learning and truth agents added and each ran once with a commit."
+   "note": "Set up to answer calls around the clock."
   },
   {
    "name": "Ebook library",
    "status": "done",
-   "note": "61 files mapped, 0 unmatched titles."
+   "note": "61 business books plus 6 recovery books in English and Spanish."
   },
   {
-   "name": "Cook AI method review",
+   "name": "New tools for agents",
    "status": "done",
-   "note": "Mechanics adopted, earnings claim not. Written up in whitelabel-assessment-2026-12-10.md."
+   "note": "$9, $17 and $27 tools are on sale."
+  },
+  {
+   "name": "YouTube and TikTok videos",
+   "status": "running",
+   "note": "10 Shorts live, more upload each day."
   },
   {
    "name": "Facebook and Instagram posts",
    "status": "waiting",
-   "note": "No publisher connected in this workspace."
+   "note": "Check Facebook posting permission and reconnect Instagram."
+  },
+  {
+   "name": "Free email outreach",
+   "status": "waiting",
+   "note": "Built on GitHub. Needs the Gmail app password."
+  },
+  {
+   "name": "Press pitches",
+   "status": "done",
+   "note": "Release written, 20 outlets pitched."
+  },
+  {
+   "name": "10X Recovery homes",
+   "status": "running",
+   "note": "30 owner-finance pitches go out by the daily job."
+  },
+  {
+   "name": "10X Recovery Circle page",
+   "status": "done",
+   "note": "Weekly AI-guided session page is live."
   },
   {
    "name": "Grants",
    "status": "waiting",
-   "note": "Zero eligible for a for-profit to submit now. Five rows marked submitted have no receipts."
+   "note": "Business Freedom needs your age range. Skip needs your login. Shophand goes Dec 1."
+  },
+  {
+   "name": "Legal deadlines",
+   "status": "waiting",
+   "note": "Tracker and drafts are in your private Drive folder."
+  },
+  {
+   "name": "Drive cleanup",
+   "status": "done",
+   "note": "6,021 files archived, nothing deleted."
+  },
+  {
+   "name": "Real Estate and Credit Academy",
+   "status": "paused",
+   "note": "Restarts when credits allow."
+  },
+  {
+   "name": "Avatar and drama videos",
+   "status": "paused",
+   "note": "Restarts when credits allow."
   }
  ],
  "site": {
   "up": true,
-  "checked_utc": "2026-12-10T04:05:00Z"
+  "checked_utc": "2026-12-10T04:00:50Z"
  }
 }
