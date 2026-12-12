@@ -5,14 +5,17 @@ Live site: https://aaronreddix1987-sketch.github.io/
 | Page | URL |
 |---|---|
 | Home | https://aaronreddix1987-sketch.github.io/ |
-| AI Front Office (main offer, $97 7-day pilot) | https://aaronreddix1987-sketch.github.io/front-office.html |
+| AI Front Office (pilot review) | https://aaronreddix1987-sketch.github.io/front-office.html |
 | Case study | https://aaronreddix1987-sketch.github.io/case-study.html |
 | Study guides | https://aaronreddix1987-sketch.github.io/ebooks.html |
 | Link-in-bio page | https://aaronreddix1987-sketch.github.io/links.html |
 | Contact | https://aaronreddix1987-sketch.github.io/contact.html |
+| New books and reading editions | https://aaronreddix1987-sketch.github.io/new-books.html |
+| Urban Digital Enterprise preview | https://aaronreddix1987-sketch.github.io/urban-digital-enterprise.html |
+| Northline browser game | https://aaronreddix1987-sketch.github.io/games/northline/ |
 
-Study guides: `ebooks.html` sells 43 guides, $27 to $47, through Stripe. Each one is emailed after checkout. The $97 pilot checkout is on `front-office.html`.
-All other old pages forward to one of the pages above. Shared styles live in `assets/site.css`.
+The 74 paid digital products are listed on `download-shop.html` at existing one-time prices of $9 to $49; `ebooks.html` groups guides, workbooks and free resources. Each paid listing shows its file format, measured PDF page count, price and matched Stripe checkout link. Buyers follow the download instructions after payment. The $9 tracker checkout redirects to its delivery folder. Production file-delivery email has not been verified; do not promise an emailed attachment or a delivery deadline. Service offers keep their existing review-first routes; `front-office.html` explains the $97 pilot.
+`new-books.html` presents twelve completed reading editions and the completed Urban Digital Enterprise field manual. These entries offer review-copy requests without a new price or checkout link. The only newly public book file is a clearly labeled seven-page flagship preview. Full reading editions and the full flagship are not included in the repository. `games/northline/` contains the four verified standalone runtime files for the original free browser game; its saves stay in the current browser. Shared styles live in `assets/site.css`.
 
 ## Publish and verify the funnel
 
