@@ -1,0 +1,12 @@
+.edition-cover{max-width:320px;margin:0 auto;width:100%}
+.edition-cover img{width:100%;height:auto;border-radius:8px;box-shadow:0 24px 48px rgba(0,0,0,.28)}
+.edition-cover figcaption{font-size:14px;color:var(--muted);text-align:center;margin-top:14px}
+.edition-hero .lead{max-width:660px}
+.edition-stats{padding:48px 0}
+.edition-copy{color:var(--muted);margin-top:16px}
+.edition-nav{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:24px;color:var(--gold-2)}
+.edition-list .card h3{line-height:1.25}
+.edition-list .card{scroll-margin-top:90px}
+.edition-hero .btn,.edition-list .btn{white-space:normal;text-align:center}
+@media(max-width:900px){.edition-cover{max-width:260px}.edition-hero .split{gap:36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
