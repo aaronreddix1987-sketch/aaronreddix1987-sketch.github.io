@@ -1,0 +1,32 @@
+{
+ "generated_utc": "2026-12-13T00:31:21Z",
+ "counts": {
+  "agent_desks": 140,
+  "running_now": 23,
+  "automations": 75,
+  "automations_active": 50,
+  "automations_paused": 25,
+  "one_shot_ended": 10,
+  "runs_interrupted": 30,
+  "runs_failed": 1
+ },
+ "next_scheduled_utc": "2026-12-13T00:32:00Z",
+ "priorities": [
+  {"rank": 1, "desk": "Grants and capital", "task": "Official-source eligibility, deadline, match and submission route. Nothing is submitted.", "state": "working"},
+  {"rank": 2, "desk": "Marketing", "task": "One offer per audience from the ten tools and the book series. Official Facebook Page only, no paid boost.", "state": "working"},
+  {"rank": 3, "desk": "Lead generation", "task": "Directory-verified buyer list, deduped and capped at 400 lifetime. No sending from this desk.", "state": "working"},
+  {"rank": 4, "desk": "Checkout", "task": "Nine book titles and ten tools have no payment link yet. No link is reused and no price is invented.", "state": "waiting on owner"},
+  {"rank": 5, "desk": "Truth", "task": "Keep the tax identification number on the December files off every public page and PDF.", "state": "queued"}
+ ],
+ "resumed_today": [
+  "COO customer agent, line setup check",
+  "COO website builder, one-page sites",
+  "TTI autopilot, calls and payments",
+  "AI CEO, morning one page"
+ ],
+ "notes": [
+  "These are the desks that exist in the automation and agent tree, counted today, not the earlier sixteen-desk list.",
+  "A paused desk is paused on purpose unless a run failed. Only a failed run is fault.",
+  "No money, price, payout or bank change is made by any desk."
+ ]
+}

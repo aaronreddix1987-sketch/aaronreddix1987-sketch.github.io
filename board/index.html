@@ -73,6 +73,12 @@
   <p class="needs-note">These are owner tasks, not agent failures.</p>
   <ul class="needs" id="needs"></ul>
 
+  <h2>The fleet, counted today</h2>
+  <p class="needs-note">Every desk that exists, counted from the live automation and agent list. Not the earlier short list.</p>
+  <div class="tiles" id="fleet-counts"></div>
+  <div id="fleet-pri"></div>
+  <p class="fine" id="fleet-note"></p>
+
   <h2>Projects</h2>
   <div class="agents" id="projects"></div>
 
@@ -138,6 +144,25 @@
     var n=S.needs_you||[];t+=n.length?'Owner tasks, not agent failures: '+n.join(' Next. '):'No owner tasks right now.';
     var u=new SpeechSynthesisUtterance(t);u.rate=0.9;u.lang='en-US';speechSynthesis.speak(u);
   });
+})();
+</script>
+<script>
+(function(){
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function ago(iso){if(!iso)return 'unknown';var m=Math.round((Date.now()-Date.parse(iso))/60000);if(isNaN(m))return 'unknown';if(m<1)return 'just now';if(m<60)return m+(m===1?' minute ago':' minutes ago');var h=Math.round(m/60);return h<48?h+(h===1?' hour ago':' hours ago'):Math.round(h/24)+' days ago';}
+  fetch('/board/fleet.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(f){
+    var c=f.counts||{},box=document.getElementById('fleet-counts');box.innerHTML='';
+    [[c.agent_desks,'Agent desks that exist'],[c.running_now,'Running right now'],[c.automations_active,'Scheduled jobs live'],
+     [c.automations_paused,'Paused on purpose'],[c.one_shot_ended,'One-off tasks that ended'],[c.runs_interrupted,'Runs cut off mid-way']]
+    .forEach(function(x){if(x[0]==null)return;var t=el('div','tile');t.appendChild(el('div','n',String(x[0])));t.appendChild(el('div','l',x[1]));box.appendChild(t);});
+    var pri=document.getElementById('fleet-pri');pri.innerHTML='';
+    (f.priorities||[]).forEach(function(p){var t=el('div','ag'),h=el('div','h');
+      h.appendChild(el('span','dot '+({working:'ok',queued:'waiting','waiting on owner':'waiting'}[p.state]||'off')));
+      h.lastChild.setAttribute('aria-hidden','true');
+      h.appendChild(el('span',null,p.rank+'. '+p.desk));h.appendChild(el('span','st',p.state));t.appendChild(h);
+      t.appendChild(el('p','job',p.task||''));pri.appendChild(t);});
+    var n=(f.notes||[]).join(' ');document.getElementById('fleet-note').textContent=(n?n+' ':'')+'Counted '+ago(f.generated_utc)+'.';
+  }).catch(function(){document.getElementById('fleet-note').textContent='The fleet count did not load. The rest of this page is unaffected.';});
 })();
 </script>
 <script src="/assets/tti-count.js" defer></script>
