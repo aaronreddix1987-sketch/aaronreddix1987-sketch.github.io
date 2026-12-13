@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:10,000
+On Sunday morning Tess became the independent tester. She was willing to help but unwilling to spend the day admiring Maya's determination.
+
+2
+00:00:10,000 --> 00:00:20,458
+They agreed on a bounded set of checks and used the provider's available test arrangement where appropriate. Tess would receive no coaching until
+
+3
+00:00:20,458 --> 00:00:30,917
+she reached the end or encountered a problem. She began with the page on her phone. The purchase and delivery descriptions were clear.
+
+4
+00:00:30,917 --> 00:00:40,917
+She could find the sample. The file opened without requiring her to use Maya's account. Its title and version matched the offer.
+
+5
+00:00:40,917 --> 00:00:50,042
+The pages printed with the expected margins. The support link reached the correct address. “I found one thing,” she said.
+
+6
+00:00:50,042 --> 00:00:59,167
+Original reader question: Why is an independent tester allowed to find something wrong? Free TTI Preview. Open the channel profile.

@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:08,900
+The fictional customer hopes to spend $15,500. Cedar Bridge’s modeled cost remains $13,296.96.
+
+2
+00:00:08,900 --> 00:00:17,320
+At that price, modeled profit is $2,203.04. That is about 14.21% of price.
+
+3
+00:00:17,320 --> 00:00:27,640
+The original example targeted a 20% price margin. A lower budget does not remove wages, review hours or subcontract obligations.
+
+4
+00:00:27,640 --> 00:00:37,490
+Possible decisions include a permitted scope change, a demonstrated process improvement, a documented lower return, or declining the work.
+
+5
+00:00:37,490 --> 00:00:48,770
+Do not quietly remove independent review while still promising it. Any changed delivery boundary belongs in the offer the buyer actually evaluates.
+
+6
+00:00:48,770 --> 00:01:00,050
+Open the free pricing preview and change one assumption. Read the resulting margin together with the scope and risk, not by itself.

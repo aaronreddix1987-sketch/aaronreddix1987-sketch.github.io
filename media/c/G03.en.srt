@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:10,800
+In Northline’s first job, using the outdated flyer triggers rework. The game charges 35 arcade dollars and removes twelve trust.
+
+2
+00:00:10,800 --> 00:00:22,550
+After that mistake, the job still needs a correct build. The studio has spent time and money without preparing the accepted answer card.
+
+3
+00:00:22,550 --> 00:00:34,780
+Fixing the card costs ten more arcade dollars. Delivering it earns the same thirty-five revenue and eight trust as a clean first delivery.
+
+4
+00:00:34,780 --> 00:00:47,480
+The clean route finishes the first job with 205 cash and fifty-eight trust. The rework route ends with 170 cash and forty-six trust.
+
+5
+00:00:47,480 --> 00:01:00,180
+The rework path leaves sixteen slots instead of seventeen. The comparison illustrates this game’s rules; it is not a forecast of real customer behavior.
+
+6
+00:01:00,180 --> 00:01:12,410
+Play the free original game from the Reading Room and test your own run. All characters, choices and dollars stay inside the fictional game.

@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:10,800
+A spreadsheet can add every row correctly and still double-count an expense. The problem is the classification, not the arithmetic.
+
+2
+00:00:10,800 --> 00:00:21,600
+Cedar Bridge’s fictional tools estimate is $720 for the project. Do not also include that same license again in overhead.
+
+3
+00:00:21,600 --> 00:00:32,400
+The project manager’s twenty-four hours are direct project work in this case. The overhead pool excludes those same wages.
+
+4
+00:00:32,400 --> 00:00:42,720
+For each expense, record its description, source record, direct or pool assignment, and allocation base. That makes the classification inspectable.
+
+5
+00:00:42,720 --> 00:00:53,520
+Where else could this expense appear? If the answer is another pool, resolve the overlap before you add a target return.
+
+6
+00:00:53,520 --> 00:01:03,370
+The government-contracting preview includes the complete cost table. Use its fictional case to practice a duplicate-cost check.

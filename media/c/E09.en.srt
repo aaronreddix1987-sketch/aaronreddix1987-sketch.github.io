@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:12,230
+A percentage without a base can make a cost model ambiguous. Cedar Bridge’s fictional overhead assumption is 12% of raw direct labor only.
+
+2
+00:00:12,230 --> 00:00:22,550
+The three labor lines total $7,080. That total includes analyst, reviewer and project-manager wages in this teaching example.
+
+3
+00:00:22,550 --> 00:00:31,920
+Twelve percent of 7,080 is $849.60. The example does not add fringe to this overhead base.
+
+4
+00:00:31,920 --> 00:00:43,200
+A percentage applied to a different total produces a different amount. Name the pool, the base and the source records before calculating.
+
+5
+00:00:43,200 --> 00:00:54,480
+These percentages are fictional teaching assumptions. An actual contract’s requirements and a firm’s consistent records determine its real cost treatment.
+
+6
+00:00:54,480 --> 00:01:05,280
+Read the free pricing chapter and inspect one percentage in your own model. Can another reader identify exactly what it multiplies?

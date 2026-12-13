@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:08,500
+ACE: I found the finished comic. It is called final, actual final, newest, please use this version.
+
+2
+00:00:08,500 --> 00:00:19,500
+LADY ACE: That filename is longer than the comic. Which copy has the clearer opening and which one has the corrected last panel?
+
+3
+00:00:19,500 --> 00:00:31,000
+TINY LADY ACE: The old opening makes me laugh. The new ending makes sense. Can we keep those two things without keeping every exclamation mark?
+
+4
+00:00:31,000 --> 00:00:42,000
+ACE: Yes. I will save a new version, record the two changes, and leave the earlier drafts where we can find them.
+
+5
+00:00:42,000 --> 00:00:53,500
+LADY ACE: Then open the exported file and check every page. A confident filename cannot tell us whether the last panel is actually there.
+
+6
+00:00:53,500 --> 00:01:02,500
+TINY LADY ACE: I nominate comic, version three. Fewer feelings, and a much better chance of being the right file.
+
+7
+00:01:02,500 --> 00:01:08,500
+Open our channel and choose Free TTI Preview.

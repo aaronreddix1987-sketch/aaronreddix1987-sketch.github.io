@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:09,850
+Cedar Bridge’s fictional modeled cost is $13,296.96. A 20% price margin uses price as its denominator.
+
+2
+00:00:09,850 --> 00:00:21,600
+Divide the modeled cost by one minus the desired margin. Dividing by zero point eight gives a proposed price of $16,621.20.
+
+3
+00:00:21,600 --> 00:00:31,920
+The modeled profit is 20% of price, but 25% of cost. Both ratios describe the same example from different bases.
+
+4
+00:00:31,920 --> 00:00:41,290
+Multiplying cost by one point two gives a 20% cost markup. Its price margin is about 16.67%.
+
+5
+00:00:41,290 --> 00:00:52,090
+Write the denominator beside every percentage. These are planning figures, not a government-approved rate or a promise of actual profit.
+
+6
+00:00:52,090 --> 00:01:01,940
+Open the free government-contracting preview in the Reading Room to inspect the complete price model and its assumptions.

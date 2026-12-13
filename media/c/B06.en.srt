@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:10,500
+TINY LADY ACE: I put a hat on our timer. Now the deadline looks official enough that ACE has offered it a chair.
+
+2
+00:00:10,500 --> 00:00:19,500
+ACE: It seemed rude to leave the supervisor standing. It has stared at my unfinished drawing for minutes.
+
+3
+00:00:19,500 --> 00:00:31,000
+LADY ACE: The timer is not judging the picture. It tells us when to stop. What small part can we finish before it rings?
+
+4
+00:00:31,000 --> 00:00:42,500
+ACE: I can finish the three windows and leave a note that the door needs a handle. That is a real stopping point.
+
+5
+00:00:42,500 --> 00:00:53,500
+LADY ACE: Exactly. Finish those windows, write the note, and let the next session begin with the handle instead of another long discussion.
+
+6
+00:00:53,500 --> 00:01:04,000
+TINY LADY ACE: The timer accepts. It has no comments, partly because it is a timer and partly because its hat is crooked.
+
+7
+00:01:04,000 --> 00:01:10,000
+Open our channel and choose Free TTI Preview.

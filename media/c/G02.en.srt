@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:12,230
+Jo at Canal Market needs an answer card. The approved schedule says ten to six, while an old flyer suggests a later closing time.
+
+2
+00:00:12,230 --> 00:00:23,510
+In the game’s first job, the correct answer uses the approved schedule and flags the old flyer for Jo to replace.
+
+3
+00:00:23,510 --> 00:00:34,310
+After accepting the job, return to the studio. A correct build costs 10 arcade dollars and prepares the checked answer card.
+
+4
+00:00:34,310 --> 00:00:47,010
+Deliver the ready card to Jo. The game then adds thirty-five revenue and eight trust. Building the card alone does not collect the reward.
+
+5
+00:00:47,010 --> 00:00:57,810
+A clean first job leaves 205 cash, fifty-eight trust and seventeen slots. These are deterministic game mechanics, not business earnings.
+
+6
+00:00:57,810 --> 00:01:09,560
+Play Northline through the Reading Room. See whether you can keep the next promise inside the information and authority the client actually provides.

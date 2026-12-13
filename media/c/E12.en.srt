@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:11,750
+Increase Cedar Bridge’s fictional labor-hour estimates by 10%. Keep the wage rates and other direct costs fixed for this particular scenario.
+
+2
+00:00:11,750 --> 00:00:20,650
+Raw labor rises to $7,788. Fringe and overhead also change because their stated bases include labor.
+
+3
+00:00:20,650 --> 00:00:28,590
+After the example’s general and administrative allocation, total modeled cost becomes $14,367.46.
+
+4
+00:00:28,590 --> 00:00:36,530
+At the unchanged price of $16,621.20, modeled price margin falls to 13.56%.
+
+5
+00:00:36,530 --> 00:00:48,760
+This scenario assumes no overtime premium, extra tools or financing cost. If those apply, they need their own estimates rather than a hidden assumption.
+
+6
+00:00:48,760 --> 00:00:59,560
+If extra hours look likely, update the base estimate. Read the free pricing chapter for the complete fictional scenario and boundaries.

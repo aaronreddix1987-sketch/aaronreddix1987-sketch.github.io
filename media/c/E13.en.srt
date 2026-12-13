@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:11,280
+The fictional cash model starts with $9,000. Its final balance is positive, but the timing of outflows creates an earlier shortage.
+
+2
+00:00:11,280 --> 00:00:23,980
+Tools are paid in week zero, recurring expenses follow, and a specialist payment occurs in week six. The first modeled receipt arrives in week nine.
+
+3
+00:00:23,980 --> 00:00:33,830
+By week eight, the projected balance reaches negative $4,296.96. That is a funding need in the model.
+
+4
+00:00:33,830 --> 00:00:46,530
+The negative balance does not mean a business can keep paying from an empty account. It identifies a gap to resolve before those payments arrive.
+
+5
+00:00:46,530 --> 00:00:53,520
+The final modeled balance is $12,324.24. The earlier shortage still matters.
+
+6
+00:00:53,520 --> 00:01:05,750
+Open the free cash-flow chapter and inspect the weekly table. Replace its fictional dates with actual payment events before making a real decision.

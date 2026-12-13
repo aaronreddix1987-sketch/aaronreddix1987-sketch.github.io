@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:12,230
+Avoiding a negative balance and maintaining a cash buffer are different targets. Use Cedar Bridge’s fictional week-eight trough to see the difference.
+
+2
+00:00:12,230 --> 00:00:21,130
+The projected trough is negative $4,296.96. That much extra liquidity reaches zero under these assumptions.
+
+3
+00:00:21,130 --> 00:00:32,410
+To keep $2,500 available at the lowest point, add that buffer to the gap. The extra amount becomes $6,796.96.
+
+4
+00:00:32,410 --> 00:00:41,310
+Add that extra amount to the original $9,000. Total opening liquidity would be $15,796.96.
+
+5
+00:00:41,310 --> 00:00:53,540
+The arithmetic does not establish that funding is available or appropriate. Timing changes, extra costs and within-week payment order can change the requirement.
+
+6
+00:00:53,540 --> 00:01:04,340
+The free preview shows when the buffer is first breached and when cash first turns negative. Keep those two dates separate.

@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:08,900
+Jordan’s fictional project is signed for $1,200. An advance of $480 arrives. Tools cost $35.
+
+2
+00:00:08,900 --> 00:00:18,750
+The signed amount describes the agreement. Cash received describes a payment. The tools figure describes one known project cost.
+
+3
+00:00:18,750 --> 00:00:28,600
+Future labor, review, payment charges and overhead still need attention. The advance may also carry delivery or refund obligations.
+
+4
+00:00:28,600 --> 00:00:38,920
+Subtracting thirty-five from four hundred eighty leaves 445, but that arithmetic alone does not establish the project’s profit.
+
+5
+00:00:38,920 --> 00:00:48,290
+List the remaining work and its expected costs. Then distinguish the forecast from the amounts that actually happen.
+
+6
+00:00:48,290 --> 00:00:59,570
+Use the free business preview for the full example. A clear label gives you a better next decision than an impressive total.

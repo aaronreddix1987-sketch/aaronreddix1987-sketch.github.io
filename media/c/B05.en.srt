@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:10,500
+ACE: Welcome to the grand opening of our cardboard palace. It has two towers, a flag, and a very important ribbon.
+
+2
+00:00:10,500 --> 00:00:21,000
+TINY LADY ACE: Lovely. Where is the entrance? I walked around twice and found three windows that are all pretending to be doors.
+
+3
+00:00:21,000 --> 00:00:32,500
+LADY ACE: Our first visitor has found the design question. Before decorating another tower, draw a doorway that fits the story we are making.
+
+4
+00:00:32,500 --> 00:00:42,000
+ACE: Right. The first version only needs one clear entrance and a place for the characters to gather inside.
+
+5
+00:00:42,000 --> 00:00:52,000
+TINY LADY ACE: And a sign saying entrance. My palace tour is getting longer than the palace, which is an unusual achievement.
+
+6
+00:00:52,000 --> 00:01:03,000
+LADY ACE: Door first, ribbon second. We can keep the towers for the next version, once somebody can actually arrive at the opening.
+
+7
+00:01:03,000 --> 00:01:09,000
+Open our channel and choose Free TTI Preview.

@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:11,280
+An offer can be useful and still have limits. State the approved inputs, the deliverable, and the work that needs separate confirmation.
+
+2
+00:00:11,280 --> 00:00:23,030
+For a fictional repair shop, the output is a checked answer kit. It contains policy-based answers, source references and a scheduling escalation.
+
+3
+00:00:23,030 --> 00:00:34,780
+Without access to current availability, the answer kit cannot confirm an appointment. A useful response tells the customer how that confirmation will happen.
+
+4
+00:00:34,780 --> 00:00:46,530
+The reviewer checks each answer against the approved policy and tests the escalation wording. Those checks are observable parts of finishing the kit.
+
+5
+00:00:46,530 --> 00:00:57,330
+Ask a skeptical reader what is missing. If their question reveals a necessary condition, add that condition before promising the result.
+
+6
+00:00:57,330 --> 00:01:09,080
+The free preview includes the offer card. Read, print or annotate its static PDF page and define one deliverable you can explain clearly.

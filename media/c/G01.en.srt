@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:11,280
+Northline is an original fictional neighborhood game. You begin as Ari Vale with 180 arcade dollars, fifty trust and twenty work slots.
+
+2
+00:00:11,280 --> 00:00:23,510
+Visit the market, repair room, print shop, civic desk and neighborhood showcase. Each client gives a brief with a choice that affects the run.
+
+3
+00:00:23,510 --> 00:00:36,210
+Accept a job near its client, return to your studio to build, then return to the client to deliver. The game checks location and progress.
+
+4
+00:00:36,210 --> 00:00:47,490
+Win by completing all five accepted jobs with at least three hundred cash and eighty trust before the work slots run out.
+
+5
+00:00:47,490 --> 00:00:57,810
+Wrong answers can cost arcade money, trust and another work slot. Read the approved brief before choosing a confident answer.
+
+6
+00:00:57,810 --> 00:01:10,510
+Open our channel’s Free TTI Preview link and choose Northline in the Reading Room. There are no real purchases or earnings inside the game.

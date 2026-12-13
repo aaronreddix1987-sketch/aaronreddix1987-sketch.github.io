@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:10,500
+ACE: Welcome to our important snack meeting. I designed a golden agenda, three official chairs, and a very serious opening expression.
+
+2
+00:00:10,500 --> 00:00:20,000
+LADY ACE: Excellent. Before the opening expression, one practical question: where are the snacks that gave this meeting its name?
+
+3
+00:00:20,000 --> 00:00:29,500
+TINY LADY ACE: I checked the agenda. It says discuss snacks, admire snacks, and celebrate snacks. It never says bring any.
+
+4
+00:00:29,500 --> 00:00:39,500
+ACE: That explains why the snack budget is still imaginary. I may have started with the celebration part too early.
+
+5
+00:00:39,500 --> 00:00:49,500
+LADY ACE: Let us finish one useful thing first: a list of what we need. You can keep the golden heading.
+
+6
+00:00:49,500 --> 00:01:00,000
+TINY LADY ACE: Good. My first suggestion is snacks. My second suggestion is a shorter meeting, so we have time to find them.
+
+7
+00:01:00,000 --> 00:01:06,000
+Open our channel and choose Free TTI Preview.

@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:11,280
+A single checkbox can hide several different events. In a fictional project, an agreement and a delivered file happen at different times.
+
+2
+00:00:11,280 --> 00:00:22,560
+Contracted means there is an agreement under its terms. Delivered means the agreed material was actually handed over through the chosen route.
+
+3
+00:00:22,560 --> 00:00:34,310
+Acceptance records the buyer’s required review or approval. Do not infer it merely because you uploaded the file or sent an email.
+
+4
+00:00:34,310 --> 00:00:45,590
+An invoice records a request for payment. Paid needs evidence of the completed payment. Keep adjustments and refunds visible as separate records.
+
+5
+00:00:45,590 --> 00:00:57,340
+Create five rows with the event, date and evidence source. Leave a missing event open instead of filling it with a hopeful assumption.
+
+6
+00:00:57,340 --> 00:01:08,140
+Apply these labels to one current project. The free Urban Digital Enterprise preview explains the distinction through a worked fictional case.
