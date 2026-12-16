@@ -313,3 +313,8 @@ ol.howto li::marker{color:var(--gold);font-weight:700}
 .shot-lg{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 26px 60px -34px rgba(0,0,0,.85)}
 .shot-lg img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 @media (max-width:900px){.split-media{grid-template-columns:1fr}}
+@media (min-width:901px) and (max-width:1150px){
+  nav.top .wrap{flex-wrap:wrap;row-gap:2px;justify-content:flex-start}
+  .links{max-width:100%;justify-content:flex-start;gap:6px 15px}
+  .links a{font-size:13px}
+}
