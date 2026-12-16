@@ -14,7 +14,7 @@
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
-.q-wrap{max-width:760px;margin:0 auto}
+.q-wrap{max-width:860px;margin:0}
 .q-step{border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:20px 22px;margin:16px 0;background:rgba(255,255,255,.03)}
 .q-step h2{margin:.1em 0 .5em;font-size:1.15em;line-height:1.3}
 .q-step p.hint{margin:0 0 12px;font-size:.9em;opacity:.72}
@@ -40,15 +40,29 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav class="top" aria-label="Main">
-<a class="brand" href="/">TTI</a>
-<a href="/front-office.html">Front Office</a>
-<a href="/download-shop.html">Shop</a>
-<a href="/field-library.html">Field Library</a>
-<a href="/founder-academy.html">Academy</a>
-<a href="/checklist.html">Free checklist</a>
+  <div class="wrap">
+    <a class="brand" href="/">Total <span>Transformation</span> Inc.</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div class="links" id="menu">
+      <a href="/start-here.html">Start here</a><a href="/front-office.html">Front Office</a><a href="/download-shop.html">Shop</a><a href="/field-library.html">Field Library</a><a href="/founder-academy.html">Academy</a><a href="/checklist.html">Free checklist</a><a href="/site-index.html">All pages</a>
+      <a class="btn" href="/field-kit.html">Free Field Kit</a>
+    </div>
+  </div>
 </nav>
-<main id="main" class="q-wrap">
-<h1>Five questions. One honest recommendation.</h1>
+<script>(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('menu');if(!b||!m)return;b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});})();</script>
+
+<header class="hero plain">
+  <div class="wrap">
+    <p class="eyebrow">One page · no account</p>
+    <h1>Five questions. One honest recommendation.</h1>
+    <p class="lead">Answer five short questions. You get one offer from the catalog, its real price and its real checkout link, or a free path if that is the honest answer.</p>
+  </div>
+</header>
+
+<main id="main"><div class="wrap q-wrap">
+<figure class="page-shot"><img src="/assets/img/ceo-command-center.jpg" width="1200" height="514" alt="A desk set up for calls and follow-up." loading="lazy" decoding="async"></figure>
+
+
 <p class="small">This page runs entirely in your browser. Nothing is stored, sent or collected, and no account is needed. It names a real offer, its real price and its real checkout link, or it sends you to something free.</p>
 
 <form id="qform">
@@ -119,7 +133,14 @@
 <li>It will not take your card here. Payment happens on Stripe's own checkout page, and the $27 titles download the moment payment clears.</li>
 <li>It will not book, schedule or text you. The $97 pilot is set up after you confirm how calls are forwarded, and the line is demo-first rather than a promise of coverage.</li>
 </ul>
-</main>
+</div></main>
+<footer>
+  <div class="wrap">
+    <p>Total Transformation Inc. · 877 East 43rd Place, Los Angeles, CA 90011</p>
+    <p><a href="/site-index.html">Every page</a> · <a href="/contact.html">Contact</a> · <a href="/download-shop.html">Shop</a> · <a href="/checklist.html">Free checklist</a></p>
+  </div>
+</footer>
+
 <footer class="small" style="max-width:760px;margin:40px auto;padding:0 18px">
 <p>Total Transformation Inc. · 877 East 43rd Place, Los Angeles, CA 90011 · <a href="/">aaronreddix1987-sketch.github.io</a></p>
 </footer>

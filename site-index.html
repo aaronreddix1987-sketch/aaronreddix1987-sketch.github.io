@@ -11,7 +11,7 @@
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
-.si{max-width:900px;margin:0 auto}
+.si{max-width:900px;margin:0}
 .grp{border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:18px 20px;margin:16px 0;background:rgba(255,255,255,.03)}
 .grp h2{margin:.1em 0 .2em;font-size:1.2em}
 .grp .hint{margin:0 0 10px;font-size:.9em;opacity:.7}
@@ -22,16 +22,29 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav class="top" aria-label="Main">
-<a class="brand" href="/">TTI</a>
-<a href="/instant-quote.html">Find your offer</a>
-<a href="/download-shop.html">Shop</a>
-<a href="/field-library.html">Field Library</a>
-<a href="/founder-academy.html">Academy</a>
-<a href="/checklist.html">Free checklist</a>
+  <div class="wrap">
+    <a class="brand" href="/">Total <span>Transformation</span> Inc.</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div class="links" id="menu">
+      <a href="/start-here.html">Start here</a><a href="/download-shop.html">Shop</a><a href="/field-library.html">Field Library</a><a href="/founder-academy.html">Academy</a><a href="/checklist.html">Free checklist</a><a href="/site-index.html">All pages</a>
+      <a class="btn" href="/field-kit.html">Free Field Kit</a>
+    </div>
+  </div>
 </nav>
-<main id="main" class="si">
-<h1>Everything on this site</h1>
-<p>Every public page in one place, grouped so you can find the thing you came for. Nothing here was removed to build this list; it was all already live, and this page is the front door to it.</p>
+<script>(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('menu');if(!b||!m)return;b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});})();</script>
+
+<header class="hero plain">
+  <div class="wrap">
+    <p class="eyebrow">Front door</p>
+    <h1>Everything on this site</h1>
+    <p class="lead">Every public page in one place, grouped so you can find the thing you came for. Nothing was removed to build this list; this page is the door to all of it.</p>
+  </div>
+</header>
+
+<main id="main"><div class="wrap si">
+<figure class="page-shot"><img src="/assets/img/ceo-command-center.jpg" width="1200" height="514" alt="The TTI command center." loading="lazy" decoding="async"></figure>
+
+
 <section class="grp"><h2>Buy or start</h2><p class="hint">Offers with a price and a checkout, plus the chooser that picks one for you.</p><ul><li><a href="/instant-quote.html">Find your offer</a></li>
 <li><a href="/download-shop.html">Digital shop</a></li>
 <li><a href="/front-office.html">Front Office</a></li>
@@ -97,7 +110,14 @@
 <li><a href="/terms.html">Terms</a></li>
 <li><a href="/sign/authorization/">Authorization</a></li></ul></section>
 <p class="hint" style="margin-top:26px">Paid delivery pages stay unlisted by design. If you bought something and lost the link, reply to your Stripe receipt and a person will resend it.</p>
-</main>
+</div></main>
+<footer>
+  <div class="wrap">
+    <p>Total Transformation Inc. · 877 East 43rd Place, Los Angeles, CA 90011</p>
+    <p><a href="/site-index.html">Every page</a> · <a href="/contact.html">Contact</a> · <a href="/download-shop.html">Shop</a> · <a href="/checklist.html">Free checklist</a></p>
+  </div>
+</footer>
+
 <footer style="max-width:900px;margin:40px auto;padding:0 18px;font-size:.86em;opacity:.72">
 <p>Total Transformation Inc. · 877 East 43rd Place, Los Angeles, CA 90011</p>
 </footer>
