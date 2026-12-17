@@ -29,6 +29,7 @@ on:
       - assets/site.js
       - assets/tracker-campaign.js
       - .github/scripts/check_storefront_routes.py
+      - .github/scripts/check_download_assets.py
       - .github/scripts/verify_funnel_release.py
       - .github/workflows/funnel-release-proof.yml
   pull_request:

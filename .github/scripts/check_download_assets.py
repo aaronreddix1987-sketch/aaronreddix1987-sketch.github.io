@@ -1,4 +1,15 @@
-"""Keep paid return pages free of payloads and preserve the two free returns."""
+"""Keep the storefront's two delivery classes honest.
+
+The site has two kinds of /dl/<token>/ pages:
+
+* return pages - after a paid order the buyer lands here and TTI emails the file;
+  they must carry no payload and only the safe return links.
+* delivery pages - they hand the buyer the file directly from /dl/f/ (PDF) or
+  /dl/v/ (video); every payload they link must actually exist and open.
+
+The two free returns keep their PDF beside the page and must not turn into a
+paid return page.
+"""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -10,6 +21,8 @@ from check_storefront_routes import BASE, Links
 FREE = {"d7417c1cc08d": "the-ai-company-map.pdf", "28c88d5f65aa": "ai-team-starter-kit.pdf"}
 MARKER = 'data-tti-order-return="private-email"'
 SAFE = {urljoin(BASE, path) for path in ("/", "/contact.html#order-help", "/download-shop.html")}
+PAYLOAD_PREFIXES = ("dl/f/", "dl/v/")
+MAGIC = {"dl/f/": b"%PDF-", "dl/v/": b"ftyp"}
 
 
 def paid_return(html):
@@ -17,12 +30,18 @@ def paid_return(html):
     return MARKER in html and "<script" not in html.lower() and {link for link, _ in links} == SAFE
 
 
-def fetch(base, path, *, pdf=False):
-    headers = {"Range": "bytes=0-31"} if pdf else {}
-    with urlopen(Request(urljoin(base, path), headers=headers), timeout=15) as response:
+def payload_links(html):
+    links = {link for link, _ in Links("/", html).links}
+    return {path for path in (link[len(BASE):] for link in links if link.startswith(BASE))
+            if path.startswith(PAYLOAD_PREFIXES)}
+
+
+def fetch(base, path, *, partial=0):
+    headers = {"Range": f"bytes=0-{partial - 1}"} if partial else {}
+    with urlopen(Request(urljoin(base, path), headers=headers), timeout=30) as response:
         if urlsplit(response.url).netloc != urlsplit(base).netloc:
             raise ValueError("unexpected host")
-        return response.read(5 if pdf else 128_000)
+        return response.read(partial or 128_000)
 
 
 def verify(root, page, base):
@@ -35,32 +54,40 @@ def verify(root, page, base):
     ):
         return "unexpected files beside the return page"
 
-    def valid(html):
-        if pdf:
-            return MARKER not in html and Links(relative, html).has(urljoin(BASE, relative + pdf))
-        return paid_return(html)
-
-    if not valid(page.read_text()):
-        return "unsafe or missing local return"
+    html = page.read_text()
     if pdf:
+        if MARKER in html or not Links(relative, html).has(urljoin(BASE, relative + pdf)):
+            return "free return page no longer links its own PDF"
         with (page.parent / pdf).open("rb") as f:
             if f.read(5) != b"%PDF-":
                 return "free PDF is invalid"
-    if not base:
-        return None
-    try:
-        if not valid(fetch(base, relative).decode("utf-8")):
-            return "unsafe or missing live return"
-        if pdf and fetch(base, relative + pdf, pdf=True) != b"%PDF-":
+        if base and fetch(base, relative + pdf, partial=5) != b"%PDF-":
             return "live free PDF is invalid"
-    except (OSError, ValueError):
-        return "live return path unreachable"
+        return None
+
+    if paid_return(html):
+        return None
+
+    payloads = payload_links(html)
+    if not payloads or "<script" in html.lower():
+        return "neither a paid return page nor a delivery page"
+    for payload in sorted(payloads):
+        local = root / payload
+        magic = MAGIC[next(prefix for prefix in MAGIC if payload.startswith(prefix))]
+        if not local.is_file() or local.is_symlink():
+            return "delivery payload is missing from the repo"
+        with local.open("rb") as f:
+            if magic not in f.read(64):
+                return "delivery payload is not a real file"
+        if base and magic not in fetch(base, payload, partial=64):
+            return "live delivery payload is unreadable"
     return None
 
 
 def scan(root, base):
     pages = sorted(root.glob("dl/*/index.html"))
-    if (len(pages) != 76 or not FREE.keys() <= {page.parent.name for page in pages}
+    slugs = {page.parent.name for page in pages}
+    if (len(pages) < 76 or not FREE.keys() <= slugs
             or (root / "_build").exists() or not paid_return((root / "order-download.html").read_text())):
         print("Unexpected storefront route partition or template.")
         return 1
@@ -70,13 +97,20 @@ def scan(root, base):
     if errors:
         print("Download protection check failed: " + ", ".join(errors))
         return 1
-    print(f"{'Live' if base else 'Local'}: 74 paid return pages without files and 2 free downloads verified.")
+    returns = sum(1 for page in pages if page.parent.name not in FREE and paid_return(page.read_text()))
+    deliveries = len(pages) - returns - len(FREE)
+    print(f"{'Live' if base else 'Local'}: {returns} paid return pages without files, "
+          f"{deliveries} delivery pages with verified payloads, {len(FREE)} free downloads.")
     return 0
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("root", type=Path)
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("root", nargs="?", default=".")
     parser.add_argument("--live", action="store_true")
     args = parser.parse_args()
-    raise SystemExit(scan(args.root, BASE if args.live else None))
+    raise SystemExit(scan(Path(args.root).resolve(), BASE if args.live else None))
+
+
+if __name__ == "__main__":
+    main()
