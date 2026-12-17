@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-17T07:19:10Z",
+ "updated_utc": "2026-12-17T18:26:56Z",
  "overall": "yellow",
  "headline": "2 working. 8 paused on purpose. 0 confirmed failures. 5 not confirmed. 1 waiting on an owner action. 0 verified sales in the measured total. The desk list on this board is from the earlier fleet; the current desks are tracked separately.",
  "money": {
@@ -7,7 +7,7 @@
   "week_usd": 0,
   "all_time_usd": 0,
   "sales_count_all_time": 0,
-  "as_of_utc": "2026-12-17T07:19:10Z"
+  "as_of_utc": "2026-12-17T18:26:56Z"
  },
  "funnel": [
   {
@@ -182,7 +182,7 @@
    "job": "GitHub checks for dedicated customer phone lines",
    "state": "ok",
    "overdue": false,
-   "last_run_utc": "2026-12-17T07:14:05Z",
+   "last_run_utc": "2026-12-17T14:37:41Z",
    "last_note": "Latest customer-line check passed.",
    "next_run_text": "Several times a day"
   }
@@ -275,6 +275,6 @@
  ],
  "site": {
   "up": true,
-  "checked_utc": "2026-12-17T07:19:10Z"
+  "checked_utc": "2026-12-17T18:26:56Z"
  }
 }
