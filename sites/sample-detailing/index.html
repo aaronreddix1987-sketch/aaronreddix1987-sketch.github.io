@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Valley Shine Mobile Detailing — sample one-page site | Total Transformation Inc.</title>
+<meta name="description" content="A sample one-page website built by Total Transformation Inc. Valley Shine Mobile Detailing is a made-up business used to show the layout.">
+<meta name="theme-color" content="#101418">
+<style>
+:root{--ink:#101418;--paper:#0f1317;--card:#171d23;--accent:#39d98a;--line:#263039;--muted:#9db0bd}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:#eef4f7;font:17px/1.65 system-ui,-apple-system,sans-serif}
+.wrap{max-width:62rem;margin:auto;padding:0 1.25rem}
+.sample{background:#fff6d8;color:#5a4300;font:14px/1.5 system-ui,sans-serif;padding:.6rem 1.25rem;text-align:center}
+.sample a{color:#5a4300}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0;gap:1rem;flex-wrap:wrap}
+.brand{font:800 1.25rem/1.1 system-ui,sans-serif;letter-spacing:.02em;text-decoration:none;color:#fff}
+.brand span{display:block;font:500 .7rem/1.5 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:.35rem}
+.btn{display:inline-block;background:var(--accent);color:#06120c;text-decoration:none;font:800 1rem/1 system-ui,sans-serif;padding:1rem 1.35rem;border-radius:.35rem;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.hero{padding:2rem 0 2.6rem}
+h1{font:800 clamp(2.1rem,6.6vw,3.7rem)/1.03 system-ui,sans-serif;letter-spacing:-.025em;margin:.5rem 0 1rem;max-width:28ch}
+.lead{font-size:1.18rem;max-width:46ch;color:#c7d6df}
+.eyebrow{font:700 .78rem/1 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.5rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin-top:1.4rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.25rem}
+.card h3{margin:0 0 .45rem;font:800 1.05rem/1.3 system-ui,sans-serif}
+.card p{margin:0;font-size:.96rem;color:#b6c6d1}
+.card .tag{font:700 .72rem/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:.5rem}
+section{padding:2.2rem 0;border-top:1px solid var(--line)}
+h2{font:800 clamp(1.5rem,4.2vw,2.15rem)/1.12 system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 .7rem}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:1rem}
+ol.steps li{counter-increment:s;padding-left:3rem;position:relative}
+ol.steps li:before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:.1rem;font:800 .95rem/1 system-ui,sans-serif;color:var(--accent)}
+.note{font:14px/1.6 system-ui,sans-serif;color:var(--muted)}
+footer{padding:2rem 0 3rem;border-top:1px solid var(--line);font:14px/1.7 system-ui,sans-serif;color:var(--muted)}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<p class="sample"><strong>Sample site.</strong> Valley Shine Mobile Detailing is a made-up business. Built by <a href="/services-website.html">Total Transformation Inc.</a> as a layout example. No prices, reviews or job counts are real.</p>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#">Valley Shine<span>Mobile detailing &middot; San Fernando Valley</span></a>
+    <a class="btn" href="#book">Reserve a slot</a>
+  </header>
+
+  <div class="hero">
+    <p class="eyebrow">We come to your driveway</p>
+    <h1>Your car, detailed while you keep working.</h1>
+    <p class="lead">Two-hour interior and exterior detail at your home or office. Water and power handled by us. You approve the finish before we pack up.</p>
+    <div class="actions">
+      <a class="btn" href="#book">Reserve a slot</a>
+      <a class="btn ghost" href="#packages">See the packages</a>
+    </div>
+    <p class="note" style="margin-top:1rem">Sample layout. Buttons here do not send anything.</p>
+  </div>
+
+  <div class="grid" id="packages">
+    <article class="card"><span class="tag">Interior</span><h3>Reset</h3><p>Vacuum, steam the seats and carpets, wipe every surface, glass in and out.</p></article>
+    <article class="card"><span class="tag">Exterior</span><h3>Wash and seal</h3><p>Two-bucket wash, wheels and wells, clay bar, spray sealant. No swirl marks.</p></article>
+    <article class="card"><span class="tag">Both</span><h3>Full detail</h3><p>Everything above, plus door jambs, trunk, headliner spot treat and engine bay rinse.</p></article>
+  </div>
+
+  <section id="how">
+    <h2>How booking works</h2>
+    <ol class="steps">
+      <li>You send the address, the vehicle and the day you want.</li>
+      <li>You get a text with the slot and the price before we drive out.</li>
+      <li>We arrive with water and power, and confirm the scope with you first.</li>
+      <li>You walk the car with us. Anything off, we fix it before we leave.</li>
+    </ol>
+    <p class="note" style="margin-top:1.2rem">Illustrative process. A live client site carries that client's own pricing and area.</p>
+  </section>
+
+  <section id="book">
+    <h2>Reserve a slot</h2>
+    <p class="lead" style="font-size:1.05rem">On a real site this takes the address and vehicle, then texts a confirmation. If the owner is under a car and the phone rings, the missed call turns into a captured lead instead of a lost booking.</p>
+    <div class="actions"><button class="btn" type="button" disabled aria-disabled="true">Sample only — form disabled</button></div>
+  </section>
+
+  <footer>
+    Valley Shine Mobile Detailing &middot; sample business &middot; San Fernando Valley, CA<br>
+    Layout and build by <a href="/services-website.html">Total Transformation Inc.</a> &middot; <a href="/sites/sample-plumber/">Plumbing sample</a> &middot; <a href="/sites/sample-cleaner/">Cleaning sample</a>
+  </footer>
+</div>
+</body>
+</html>

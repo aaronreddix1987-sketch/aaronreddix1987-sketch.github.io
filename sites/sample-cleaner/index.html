@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bright Corner Cleaning — sample one-page site | Total Transformation Inc.</title>
+<meta name="description" content="A sample one-page website built by Total Transformation Inc. Bright Corner Cleaning is a made-up business used to show the layout.">
+<meta name="theme-color" content="#2b1f3a">
+<style>
+:root{--ink:#2b1f3a;--paper:#fbf8ff;--accent:#7c4dff;--soft:#efe8ff;--line:#e2d8f5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,-apple-system,sans-serif}
+.wrap{max-width:62rem;margin:auto;padding:0 1.25rem}
+.sample{background:#fff6d8;color:#5a4300;border-bottom:1px solid #e6d59a;font:14px/1.5 system-ui,sans-serif;padding:.6rem 1.25rem;text-align:center}
+.sample a{color:#5a4300}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 0;gap:1rem;flex-wrap:wrap}
+.brand{font:700 1.3rem/1.1 system-ui,sans-serif;text-decoration:none;color:var(--ink);letter-spacing:-.01em}
+.brand span{display:block;font:500 .72rem/1.5 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6a5b84;margin-top:.3rem}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font:700 1rem/1 system-ui,sans-serif;padding:1rem 1.4rem;border-radius:999px;border:0;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+.hero{padding:2rem 0 2.4rem}
+h1{font:800 clamp(2.1rem,6.4vw,3.6rem)/1.02 system-ui,sans-serif;letter-spacing:-.02em;margin:.5rem 0 1rem;max-width:30ch}
+.lead{font-size:1.18rem;max-width:48ch;color:#4b3d63}
+.eyebrow{font:700 .78rem/1 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.5rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin:1.4rem 0 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:1rem;padding:1.25rem}
+.card h3{margin:0 0 .45rem;font:700 1.05rem/1.3 system-ui,sans-serif}
+.card p{margin:0;font-size:.97rem;color:#544a68}
+section{padding:2.2rem 0;border-top:1px solid var(--line)}
+h2{font:800 clamp(1.5rem,4.2vw,2.2rem)/1.12 system-ui,sans-serif;letter-spacing:-.015em;margin:0 0 .7rem}
+table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:.97rem}
+th,td{text-align:left;padding:.8rem .6rem;border-bottom:1px solid var(--line)}
+th{font:700 .8rem/1 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#6a5b84}
+.note{font:14px/1.6 system-ui,sans-serif;color:#6a5b84}
+.band{background:var(--soft);border-radius:1rem;padding:1.5rem;margin-top:1.5rem}
+footer{padding:2rem 0 3rem;border-top:1px solid var(--line);font:14px/1.7 system-ui,sans-serif;color:#6a5b84}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<p class="sample"><strong>Sample site.</strong> Bright Corner Cleaning is a made-up business. Built by <a href="/services-website.html">Total Transformation Inc.</a> as a layout example. No prices, reviews or customer counts are real.</p>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#">Bright Corner Cleaning<span>Pasadena &middot; Homes and small offices</span></a>
+    <a class="btn" href="#booking">Book a clean</a>
+  </header>
+
+  <div class="hero">
+    <p class="eyebrow">Recurring and one-time cleaning</p>
+    <h1>The house stays done, not just clean once.</h1>
+    <p class="lead">Same two cleaners every visit, a written checklist per room, and a text the night before so nothing gets missed.</p>
+    <div class="actions">
+      <a class="btn" href="#booking">Book a clean</a>
+      <a class="btn ghost" href="#how">What's included</a>
+    </div>
+    <p class="note" style="margin-top:1rem">Sample layout. Buttons here do not send anything.</p>
+  </div>
+
+  <div class="grid">
+    <article class="card"><h3>Recurring</h3><p>Weekly, every other week, or monthly. The same crew keeps a running list of what your home needs.</p></article>
+    <article class="card"><h3>Deep clean</h3><p>First visit or move-out. Baseboards, inside appliances, vents, and the spots a quick clean skips.</p></article>
+    <article class="card"><h3>Small offices</h3><p>After-hours cleaning for offices under 3,000 sq ft, with a supply checklist you approve.</p></article>
+  </div>
+
+  <section id="how">
+    <h2>What a visit covers</h2>
+    <table>
+      <tr><th>Room</th><th>Every visit</th></tr>
+      <tr><td>Kitchen</td><td>Counters, sink, stovetop, outside of appliances, floor</td></tr>
+      <tr><td>Bathrooms</td><td>Fixtures, mirror, grout line spray, floor, trash out</td></tr>
+      <tr><td>Living and bedrooms</td><td>Dust surfaces, vacuum, mop hard floors, change linens on request</td></tr>
+      <tr><td>Deep-clean add-ons</td><td>Inside oven and fridge, baseboards, window sills, vent covers</td></tr>
+    </table>
+    <p class="note" style="margin-top:1rem">Illustrative checklist. On a live client site this is edited to the client's own standard.</p>
+  </section>
+
+  <section id="booking">
+    <h2>Booking</h2>
+    <p class="lead" style="font-size:1.05rem">A real version of this page takes the address, the size of the home and the day you want, then confirms by text. Missed calls turn into a text-back instead of a lost job.</p>
+    <div class="band">
+      <p style="margin:0"><strong>Why this matters for the owner:</strong> cleaning jobs are lost at the phone, not at the price. The page, the form and the missed-call capture are the whole point.</p>
+      <div class="actions"><button class="btn" type="button" disabled aria-disabled="true">Sample only — form disabled</button></div>
+    </div>
+  </section>
+
+  <footer>
+    Bright Corner Cleaning &middot; sample business &middot; Pasadena, CA<br>
+    Layout and build by <a href="/services-website.html">Total Transformation Inc.</a> &middot; <a href="/sites/sample-plumber/">Plumbing sample</a> &middot; <a href="/sites/sample-detailing/">Detailing sample</a>
+  </footer>
+</div>
+</body>
+</html>
