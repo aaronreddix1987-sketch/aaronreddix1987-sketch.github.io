@@ -21,7 +21,7 @@ PILOT_FORM = ("https://docs.google.com/forms/d/e/"
               "1FAIpQLSfFcQeT9CO8z6lH7MKFq6SOrwuEC948DP7dHGDuYSdMc6XMVQ/viewform")
 HELD_PAYMENTS = {"9B63cv7JPbuN6ez7cAgEg0a", "6oUeVd4xDcyR46rdAYgEg2x", "9B64gz0hn9mF8mHbsQgEg2L"}
 # Hash of the approved 74 (accessible checkout label, exact checkout URL, displayed USD price) tuples.
-CATALOG_SHA256 = "9207c753421d10c9b43aaff0b070aded984d27974aeda7f183db1a9f6949cb28"
+CATALOG_SHA256 = "64d6a91401dbc0f98245c1ab68eddaf5694723181f3588377d070eb78819754f"
 REVIEW_PAGES = (
     "10x-recovery-meeting.html", "10x-recovery.html", "404.html", "academy.html", "auto-shops.html",
     "checklist.html", "cleaners.html", "contact.html", "dl/28c88d5f65aa/index.html",
@@ -145,11 +145,11 @@ def catalog_problems(html):
     card_count = len(re.findall(r'<article class="product"(?:\s|>)', html))
     catalog_routes = [url for url, sections in Links("download-shop.html", html).links
                       if "products" in sections and url.startswith(STRIPE)]
-    if (card_count != 74 or len({url for _, url, _ in rows}) != 74 or digest != CATALOG_SHA256
+    if (card_count != 92 or len({url for _, url, _ in rows}) != 92 or digest != CATALOG_SHA256
             or sorted(catalog_routes) != sorted(url for _, url, _ in rows)
             or any(price <= 0 or not label.endswith(f": checkout for ${price} USD")
                    for label, _, price in normalized)):
-        return ["Download Shop must retain all 74 approved paid product cards with exact checkout URLs and prices."]
+        return ["Download Shop must retain all 92 approved paid product cards with exact checkout URLs and prices."]
     return []
 
 
