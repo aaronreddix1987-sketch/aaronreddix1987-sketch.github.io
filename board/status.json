@@ -1,13 +1,13 @@
 {
- "updated_utc": "2026-12-16T17:58:12Z",
- "overall": "red",
- "headline": "1 working. 8 paused on purpose. 1 confirmed failure. 5 not confirmed. 1 waiting on an owner action. 0 verified sales in the measured total. The desk list on this board is from the earlier fleet; the current desks are tracked separately.",
+ "updated_utc": "2026-12-17T00:57:08Z",
+ "overall": "yellow",
+ "headline": "2 working. 8 paused on purpose. 0 confirmed failures. 5 not confirmed. 1 waiting on an owner action. 0 verified sales in the measured total. The desk list on this board is from the earlier fleet; the current desks are tracked separately.",
  "money": {
   "today_usd": 0,
   "week_usd": 0,
   "all_time_usd": 0,
   "sales_count_all_time": 0,
-  "as_of_utc": "2026-12-16T17:58:12Z"
+  "as_of_utc": "2026-12-17T00:57:08Z"
  },
  "funnel": [
   {
@@ -20,7 +20,7 @@
   },
   {
    "label": "Calls logged",
-   "n": 47
+   "n": 43
   },
   {
    "label": "Pay-link requests closed",
@@ -38,7 +38,7 @@
  "counts_7d": {
   "new_customers_live": null,
   "orders": null,
-  "leads": 1
+  "leads": 0
  },
  "paid_7d": null,
  "agents": [
@@ -92,7 +92,7 @@
    "job": "Answers the phone 24/7",
    "state": "ok",
    "overdue": false,
-   "last_run_utc": "2026-12-16T02:54:39Z",
+   "last_run_utc": "2026-12-17T00:24:55Z",
    "last_note": "Latest phone check passed.",
    "next_run_text": "Always on"
   },
@@ -180,10 +180,10 @@
   {
    "desk": "Customer-line checks",
    "job": "GitHub checks for dedicated customer phone lines",
-   "state": "problem",
+   "state": "ok",
    "overdue": false,
-   "last_run_utc": "2026-12-16T08:01:36Z",
-   "last_note": "Latest customer-line check did not finish successfully.",
+   "last_run_utc": "2026-12-17T00:54:52Z",
+   "last_note": "Latest customer-line check passed.",
    "next_run_text": "Several times a day"
   }
  ],
@@ -194,7 +194,7 @@
   "Call back the open business leads from the phone line",
   "Change your Google password",
   "Review and cancel the older Stripe Tax plan",
-  "Private checklist: 15 personal to-dos (not agent issues)"
+  "Private checklist: 16 personal to-dos (not agent issues)"
  ],
  "projects": [
   {
@@ -275,6 +275,6 @@
  ],
  "site": {
   "up": true,
-  "checked_utc": "2026-12-16T17:58:12Z"
+  "checked_utc": "2026-12-17T00:57:08Z"
  }
 }
